@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting to APEX PARTS Admin Portal...</title>
+    <script>
+      // Automatically redirect to the root SPA with admin route parameter
+      const search = window.location.search;
+      const hash = window.location.hash;
+      const target = '/?admin=true' + (search ? '&' + search.replace(/^\?/, '') : '') + (hash || '');
+      window.location.replace(target);
+    </script>
+    <style>
+      body {
+        margin: 0;
+        padding: 40px;
+        background: #0f172a;
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 80vh;
+        text-align: center;
+      }
+      a {
+        color: #ea580c;
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h2>Loading Admin Control Center...</h2>
+      <p>If you are not redirected automatically, <a href="/?admin=true">click here to open Admin Portal</a>.</p>
+    </div>
+  </body>
+</html>

@@ -141,10 +141,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!isAdmin) return { mode: 'store' as const, tab: 'overview' as const };
 
     let tab: 'overview' | 'brands' | 'inventory' | 'orders' | 'commission' = 'overview';
-    if (path.includes('/brands') || hash.includes('brand')) tab = 'brands';
-    else if (path.includes('/inventory') || hash.includes('inventory')) tab = 'inventory';
-    else if (path.includes('/orders') || hash.includes('order')) tab = 'orders';
-    else if (path.includes('/commission') || hash.includes('commission') || path.includes('/settings')) tab = 'commission';
+    if (path.includes('/brands') || hash.includes('brand') || search.includes('brand')) tab = 'brands';
+    else if (path.includes('/inventory') || hash.includes('inventory') || search.includes('inventory')) tab = 'inventory';
+    else if (path.includes('/orders') || hash.includes('order') || search.includes('order')) tab = 'orders';
+    else if (path.includes('/commission') || hash.includes('commission') || search.includes('commission') || path.includes('/settings')) tab = 'commission';
+
+    // If loaded via ?admin=true or hash, clean up address bar to /admin seamlessly
+    if ((search.includes('admin') || hash.includes('admin')) && window.history.replaceState) {
+      const cleanUrl = tab === 'overview' ? '/admin' : `/admin/${tab}`;
+      window.history.replaceState({ mode: 'admin', tab }, '', cleanUrl);
+    }
 
     return { mode: 'admin' as const, tab };
   }, []);

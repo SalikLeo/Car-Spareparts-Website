@@ -50,7 +50,7 @@ export const AdminSettings: React.FC = () => {
           <Percent className="w-5 h-5 text-brand-600" />
           Platform Commission & Monetization Settings
         </h2>
-        <p className="text-xs text-carbon-500 font-mono mt-0.5">
+        <p className="text-xs text-carbon-500 font-sans mt-0.5">
           Configure your platform take rate on every spare part sale, simulate dealer payouts, and establish payout schedules.
         </p>
       </div>
@@ -65,14 +65,14 @@ export const AdminSettings: React.FC = () => {
                 <Sliders className="w-4 h-4 text-brand-600" />
                 Global Spare Part Commission Rate
               </h3>
-              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200">
+              <span className="text-xs font-sans font-bold px-2 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200">
                 ACTIVE: {rate}%
               </span>
             </div>
 
             {/* Presets */}
             <div>
-              <label className="block text-xs font-mono text-carbon-600 uppercase mb-2">
+              <label className="block text-xs font-sans text-carbon-600 uppercase mb-2">
                 Quick Preset Rates:
               </label>
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -81,7 +81,7 @@ export const AdminSettings: React.FC = () => {
                     key={p}
                     type="button"
                     onClick={() => setRate(p)}
-                    className={`py-2 text-xs font-mono font-bold rounded-lg border transition-all ${
+                    className={`py-2 text-xs font-sans font-bold rounded-lg border transition-all ${
                       rate === p
                         ? 'bg-brand-600 text-white border-brand-600 shadow-subtle'
                         : 'bg-carbon-50 text-carbon-700 border-carbon-300 hover:border-carbon-400'
@@ -96,7 +96,7 @@ export const AdminSettings: React.FC = () => {
             {/* Custom Input & Slider */}
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono text-carbon-700">Custom Rate Slider:</span>
+                <span className="text-xs font-sans text-carbon-700">Custom Rate Slider:</span>
                 <div className="flex items-center gap-1">
                   <input
                     type="number"
@@ -105,9 +105,9 @@ export const AdminSettings: React.FC = () => {
                     max="50"
                     value={rate}
                     onChange={e => setRate(parseFloat(e.target.value) || 0)}
-                    className="w-20 text-sm font-mono font-bold p-1.5 rounded border border-carbon-300 text-right focus:border-brand-500 focus:outline-none"
+                    className="w-20 text-sm font-sans font-bold p-1.5 rounded border border-carbon-300 text-right focus:border-brand-500 focus:outline-none"
                   />
-                  <span className="text-sm font-mono font-bold text-carbon-500">%</span>
+                  <span className="text-sm font-sans font-bold text-carbon-500">%</span>
                 </div>
               </div>
 
@@ -120,7 +120,7 @@ export const AdminSettings: React.FC = () => {
                 onChange={e => setRate(parseFloat(e.target.value))}
                 className="w-full accent-brand-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] font-mono text-carbon-400">
+              <div className="flex justify-between text-[10px] font-sans text-carbon-400">
                 <span>1% (Low margin volume)</span>
                 <span>5% (Industry Standard)</span>
                 <span>15% (Specialized/Luxury)</span>
@@ -138,34 +138,34 @@ export const AdminSettings: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-mono text-carbon-700 mb-1">
+                <label className="block text-xs font-sans text-carbon-700 mb-1">
                   Minimum Payout Threshold ($)
                 </label>
                 <input
                   type="number"
                   value={payoutThreshold}
                   onChange={e => setPayoutThreshold(parseFloat(e.target.value) || 0)}
-                  className="w-full text-xs font-mono p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
+                  className="w-full text-xs font-sans p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
                 />
-                <span className="text-[11px] text-carbon-400 font-mono mt-0.5 block">
+                <span className="text-[11px] text-carbon-400 font-sans mt-0.5 block">
                   Suppliers must accumulate this balance before payout release.
                 </span>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-carbon-700 mb-1">
+                <label className="block text-xs font-sans text-carbon-700 mb-1">
                   Automated Payout Frequency
                 </label>
                 <select
                   value={payoutSchedule}
                   onChange={e => setPayoutSchedule(e.target.value as any)}
-                  className="w-full text-xs font-mono p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none bg-white"
+                  className="w-full text-xs font-sans p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none bg-white"
                 >
                   <option value="Weekly">Weekly (Every Monday)</option>
                   <option value="Bi-Weekly">Bi-Weekly (1st & 15th)</option>
                   <option value="Monthly">Monthly</option>
                 </select>
-                <span className="text-[11px] text-carbon-400 font-mono mt-0.5 block">
+                <span className="text-[11px] text-carbon-400 font-sans mt-0.5 block">
                   Automated ACH / Wire transfer schedule.
                 </span>
               </div>
@@ -179,7 +179,7 @@ export const AdminSettings: React.FC = () => {
                 <h3 className="font-bold text-sm text-carbon-900">
                   Category-Specific Rate Overrides
                 </h3>
-                <p className="text-xs text-carbon-500 font-mono">
+                <p className="text-xs text-carbon-500 font-sans">
                   Charge different percentages on heavy engines vs fast-moving filters
                 </p>
               </div>
@@ -190,12 +190,12 @@ export const AdminSettings: React.FC = () => {
                   onChange={e => setEnableCategoryOverrides(e.target.checked)}
                   className="w-4 h-4 rounded text-brand-600 border-carbon-300"
                 />
-                <span className="text-xs font-mono font-medium">Enable Overrides</span>
+                <span className="text-xs font-sans font-medium">Enable Overrides</span>
               </label>
             </div>
 
             {enableCategoryOverrides && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 font-mono text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 font-sans text-xs">
                 {Object.entries(categoryRates).map(([category, catRate]) => (
                   <div key={category} className="flex items-center justify-between p-2 rounded bg-carbon-50 border border-carbon-200">
                     <span className="text-carbon-700">{category}</span>
@@ -222,7 +222,7 @@ export const AdminSettings: React.FC = () => {
           <div className="flex items-center justify-between pt-2">
             <div>
               {savedNotice && (
-                <div className="text-xs font-mono text-emerald-700 font-bold flex items-center gap-1.5 animate-in fade-in">
+                <div className="text-xs font-sans text-emerald-700 font-bold flex items-center gap-1.5 animate-in fade-in">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   <span>Settings saved successfully! Active across all storefront sales.</span>
                 </div>
@@ -230,7 +230,7 @@ export const AdminSettings: React.FC = () => {
             </div>
             <button
               type="submit"
-              className="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-bold text-xs shadow-subtle font-mono transition-colors"
+              className="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-bold text-xs shadow-subtle font-sans transition-colors"
             >
               Save Commission Settings
             </button>
@@ -244,7 +244,7 @@ export const AdminSettings: React.FC = () => {
               <Calculator className="w-5 h-5 text-brand-500" />
               <div>
                 <h3 className="font-bold text-sm">Live Commission Simulator</h3>
-                <span className="text-[11px] text-carbon-400 font-mono">
+                <span className="text-[11px] text-carbon-400 font-sans">
                   Test your earnings on any sale
                 </span>
               </div>
@@ -252,23 +252,23 @@ export const AdminSettings: React.FC = () => {
 
             {/* Input Test Amount */}
             <div>
-              <label className="block text-xs font-mono text-carbon-300 mb-1.5">
+              <label className="block text-xs font-sans text-carbon-300 mb-1.5">
                 Simulated Spare Part Price ($):
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-2 text-carbon-400 font-mono">$</span>
+                <span className="absolute left-3 top-2 text-carbon-400 font-sans">$</span>
                 <input
                   type="number"
                   step="1"
                   value={testAmount}
                   onChange={e => setTestAmount(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-carbon-800 border border-carbon-700 text-white text-sm font-mono pl-7 pr-3 py-2 rounded-lg focus:border-brand-500 focus:outline-none"
+                  className="w-full bg-carbon-800 border border-carbon-700 text-white text-sm font-sans pl-7 pr-3 py-2 rounded-lg focus:border-brand-500 focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Live Calculation Output Card */}
-            <div className="bg-carbon-950/80 p-4 rounded-xl border border-carbon-800 font-mono text-xs space-y-3">
+            <div className="bg-carbon-950/80 p-4 rounded-xl border border-carbon-800 font-sans text-xs space-y-3">
               <div className="flex justify-between text-carbon-400">
                 <span>Customer Gross Price:</span>
                 <span className="text-white font-bold">${testAmount.toFixed(2)}</span>

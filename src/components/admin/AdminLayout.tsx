@@ -45,10 +45,10 @@ export const AdminLayout: React.FC = () => {
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base sm:text-lg font-bold font-mono">
+                <h1 className="text-base sm:text-lg font-bold font-sans">
                   APEX PARTS &bull; PLATFORM CONTROL CENTER
                 </h1>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
+                <span className="text-[10px] font-sans px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
                   LIVE SECURE
                 </span>
               </div>

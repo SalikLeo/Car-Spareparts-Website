@@ -76,14 +76,14 @@ export const Footer: React.FC = () => {
               <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white">
                 <Wrench className="w-4 h-4" />
               </div>
-              <span className="font-extrabold text-base tracking-wider text-white font-mono">
+              <span className="font-extrabold text-base tracking-wider text-white font-sans">
                 APEX<span className="text-brand-500">PARTS</span> HUB
               </span>
             </div>
             <p className="text-carbon-400 text-xs leading-relaxed max-w-sm">
               The centralized multi-brand automotive exchange uniting OEM and Tier-1 certified manufacturers. Designed so mechanics, dealerships, and car owners never have to search multiple fragmented websites.
             </p>
-            <div className="flex items-center gap-4 text-xs font-mono text-carbon-400">
+            <div className="flex items-center gap-4 text-xs font-sans text-carbon-400">
               <span className="flex items-center gap-1">
                 <Globe className="w-3.5 h-3.5 text-brand-500" /> 64 Countries
               </span>
@@ -94,7 +94,7 @@ export const Footer: React.FC = () => {
 
           {/* Quick Automobile Companies index */}
           <div>
-            <h4 className="text-white font-mono font-bold uppercase tracking-wider text-xs mb-3">
+            <h4 className="text-white font-sans font-bold uppercase tracking-wider text-xs mb-3">
               Automobile Companies
             </h4>
             <ul className="space-y-1.5 text-xs text-carbon-400">
@@ -116,7 +116,7 @@ export const Footer: React.FC = () => {
 
           {/* Luxury & Performance */}
           <div>
-            <h4 className="text-white font-mono font-bold uppercase tracking-wider text-xs mb-3">
+            <h4 className="text-white font-sans font-bold uppercase tracking-wider text-xs mb-3">
               Luxury & Performance
             </h4>
             <ul className="space-y-1.5 text-xs text-carbon-400">
@@ -138,7 +138,7 @@ export const Footer: React.FC = () => {
 
           {/* Admin & Operations */}
           <div>
-            <h4 className="text-white font-mono font-bold uppercase tracking-wider text-xs mb-3">
+            <h4 className="text-white font-sans font-bold uppercase tracking-wider text-xs mb-3">
               Platform & Dealer
             </h4>
             <ul className="space-y-1.5 text-xs text-carbon-400">
@@ -162,7 +162,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom copyright & attribution */}
-        <div className="mt-12 pt-6 border-t border-carbon-900 flex flex-col sm:flex-row items-center justify-between text-[11px] text-carbon-500 font-mono gap-3">
+        <div className="mt-12 pt-6 border-t border-carbon-900 flex flex-col sm:flex-row items-center justify-between text-[11px] text-carbon-500 font-sans gap-3">
           <div>
             &copy; {new Date().getFullYear()} APEX PARTS HUB. All brand trademarks (Toyota, Honda, Mercedes-Benz, BMW, Porsche, Audi, Ford, Nissan) belong to their respective original equipment manufacturers.
           </div>

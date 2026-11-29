@@ -41,7 +41,7 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-40 bg-carbon-900 border-b border-carbon-800 text-carbon-100 shadow-elevated">
       {/* Top micro-bar: Trust & Commission Transparency info */}
-      <div className="bg-carbon-950/80 px-4 py-1.5 text-xs border-b border-carbon-800/60 hidden md:flex items-center justify-between font-mono">
+      <div className="bg-carbon-950/80 px-4 py-1.5 text-xs border-b border-carbon-800/60 hidden md:flex items-center justify-between font-sans">
         <div className="flex items-center space-x-6 text-carbon-400">
           <span className="flex items-center gap-1.5 text-carbon-300">
             <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -94,10 +94,10 @@ export const Navbar: React.FC = () => {
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-lg tracking-wider text-white font-mono">
+                  <span className="font-extrabold text-lg tracking-wider text-white font-sans">
                     APEX<span className="text-brand-500">PARTS</span>
                   </span>
-                  <span className="text-[10px] bg-carbon-800 text-carbon-300 px-1.5 py-0.5 rounded uppercase tracking-wider font-mono border border-carbon-700">
+                  <span className="text-[10px] bg-carbon-800 text-carbon-300 px-1.5 py-0.5 rounded uppercase tracking-wider font-sans border border-carbon-700">
                     HUB
                   </span>
                 </div>
@@ -242,7 +242,7 @@ export const Navbar: React.FC = () => {
               <ShoppingCart className="w-4 h-4 text-brand-400" />
               <span className="text-xs font-semibold hidden sm:inline">Cart</span>
               {cartCount > 0 && (
-                <span className="w-5 h-5 rounded-full bg-brand-500 text-white text-[11px] font-bold flex items-center justify-center font-mono animate-in zoom-in">
+                <span className="w-5 h-5 rounded-full bg-brand-500 text-white text-[11px] font-bold flex items-center justify-center font-sans animate-in zoom-in">
                   {cartCount}
                 </span>
               )}
@@ -285,7 +285,7 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <div className="md:hidden bg-carbon-900 border-b border-carbon-800 px-4 pt-2 pb-5 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-carbon-800">
-            <span className="text-xs font-mono text-carbon-400">NAVIGATION & MODE</span>
+            <span className="text-xs font-sans text-carbon-400">NAVIGATION & MODE</span>
             <button
               onClick={() => {
                 setViewMode(viewMode === 'store' ? 'admin' : 'store');
@@ -337,7 +337,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           <div className="pt-2">
-            <div className="text-xs text-carbon-400 mb-2 font-mono">QUICK MAKES FILTER:</div>
+            <div className="text-xs text-carbon-400 mb-2 font-sans">QUICK MAKES FILTER:</div>
             <div className="grid grid-cols-3 gap-2">
               {brands.slice(0, 6).map(brand => (
                 <button

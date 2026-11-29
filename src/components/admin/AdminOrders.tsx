@@ -34,37 +34,37 @@ export const AdminOrders: React.FC = () => {
       {/* Commission Financial Highlights Banner */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white p-4 rounded-xl border border-carbon-200 shadow-card">
-          <div className="text-xs font-mono text-carbon-500 uppercase tracking-wider mb-1">
+          <div className="text-xs font-sans text-carbon-500 uppercase tracking-wider mb-1">
             Total Commission Captured
           </div>
-          <div className="text-2xl font-black font-mono text-emerald-600">
+          <div className="text-2xl font-black font-sans text-emerald-600">
             ${totalCommission.toFixed(2)}
           </div>
-          <div className="text-[11px] font-mono text-carbon-400 mt-1">
+          <div className="text-[11px] font-sans text-carbon-400 mt-1">
             Across {orders.length} transactions at {commissionSettings.globalRatePercent}%
           </div>
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-carbon-200 shadow-card">
-          <div className="text-xs font-mono text-carbon-500 uppercase tracking-wider mb-1">
+          <div className="text-xs font-sans text-carbon-500 uppercase tracking-wider mb-1">
             Total Gross Merchandise Volume
           </div>
-          <div className="text-2xl font-black font-mono text-carbon-900">
+          <div className="text-2xl font-black font-sans text-carbon-900">
             ${totalGross.toFixed(2)}
           </div>
-          <div className="text-[11px] font-mono text-carbon-400 mt-1">
+          <div className="text-[11px] font-sans text-carbon-400 mt-1">
             Excluding customer sales taxes
           </div>
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-carbon-200 shadow-card">
-          <div className="text-xs font-mono text-carbon-500 uppercase tracking-wider mb-1">
+          <div className="text-xs font-sans text-carbon-500 uppercase tracking-wider mb-1">
             Vendor / Supplier Net Payouts
           </div>
-          <div className="text-2xl font-black font-mono text-carbon-900">
+          <div className="text-2xl font-black font-sans text-carbon-900">
             ${totalPayout.toFixed(2)}
           </div>
-          <div className="text-[11px] font-mono text-carbon-400 mt-1">
+          <div className="text-[11px] font-sans text-carbon-400 mt-1">
             Gross minus your {commissionSettings.globalRatePercent}% cut
           </div>
         </div>
@@ -77,7 +77,7 @@ export const AdminOrders: React.FC = () => {
             <Receipt className="w-5 h-5 text-brand-600" />
             Orders & Platform Commission Ledger
           </h2>
-          <p className="text-xs text-carbon-500 font-mono mt-0.5">
+          <p className="text-xs text-carbon-500 font-sans mt-0.5">
             Audit sales, track dealer payouts, and view exact platform earnings
           </p>
         </div>
@@ -110,7 +110,7 @@ export const AdminOrders: React.FC = () => {
 
       {/* Orders Table */}
       <div className="bg-white rounded-xl border border-carbon-200 shadow-card overflow-hidden">
-        <div className="overflow-x-auto font-mono text-xs">
+        <div className="overflow-x-auto font-sans text-xs">
           <table className="w-full text-left">
             <thead className="bg-carbon-50 text-carbon-600 border-b border-carbon-200">
               <tr>
@@ -137,8 +137,8 @@ export const AdminOrders: React.FC = () => {
                   {/* Customer info */}
                   <td className="px-4 py-3 font-sans">
                     <div className="font-semibold text-carbon-900 text-xs">{order.customerName}</div>
-                    <div className="text-[11px] text-carbon-500 font-mono">{order.customerEmail}</div>
-                    <div className="text-[10px] text-carbon-400 font-mono mt-0.5">{order.carInfo}</div>
+                    <div className="text-[11px] text-carbon-500 font-sans">{order.customerEmail}</div>
+                    <div className="text-[10px] text-carbon-400 font-sans mt-0.5">{order.carInfo}</div>
                   </td>
 
                   {/* Purchased items */}
@@ -146,7 +146,7 @@ export const AdminOrders: React.FC = () => {
                     <div className="space-y-1">
                       {order.items.map((item, i) => (
                         <div key={i} className="text-xs text-carbon-700 leading-snug line-clamp-1">
-                          <span className="font-mono font-bold text-carbon-900">{item.quantity}x</span> {item.partTitle} ({item.brandName})
+                          <span className="font-sans font-bold text-carbon-900">{item.quantity}x</span> {item.partTitle} ({item.brandName})
                         </div>
                       ))}
                     </div>
@@ -172,7 +172,7 @@ export const AdminOrders: React.FC = () => {
                     <select
                       value={order.status}
                       onChange={e => updateOrderStatus(order.id, e.target.value as any)}
-                      className={`text-xs font-mono font-semibold px-2 py-1 rounded border focus:outline-none ${
+                      className={`text-xs font-sans font-semibold px-2 py-1 rounded border focus:outline-none ${
                         order.status === 'Delivered'
                           ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                           : order.status === 'Dispatched'

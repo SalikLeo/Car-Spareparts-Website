@@ -12,7 +12,7 @@ export const BrandGrid: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-400">
+            <div className="flex items-center gap-2 text-xs font-sans uppercase tracking-wider text-brand-400">
               <Building2 className="w-3.5 h-3.5" />
               Unified OEM Manufacturer Directory
             </div>
@@ -20,7 +20,7 @@ export const BrandGrid: React.FC = () => {
               Browse Spare Parts by Automobile Company
             </h2>
           </div>
-          <p className="text-xs text-carbon-400 font-mono">
+          <p className="text-xs text-carbon-400 font-sans">
             {activeBrands.length} ACTIVE MAKES SUPPORTED &bull; ZERO INTERNET HOPPING
           </p>
         </div>
@@ -54,7 +54,7 @@ export const BrandGrid: React.FC = () => {
                       loading="lazy"
                     />
                   </div>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-carbon-800 text-carbon-400 border border-carbon-700">
+                  <span className="text-[10px] font-sans px-1.5 py-0.5 rounded bg-carbon-800 text-carbon-400 border border-carbon-700">
                     {brand.country}
                   </span>
                 </div>
@@ -73,13 +73,13 @@ export const BrandGrid: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-carbon-400 mt-1 font-mono">
+                  <div className="text-[11px] text-carbon-400 mt-1 font-sans">
                     {brandPartsCount} {brandPartsCount === 1 ? 'part' : 'parts'} listed
                   </div>
                 </div>
 
                 {/* Popular models micro list */}
-                <div className="mt-2.5 pt-2 border-t border-carbon-800/80 text-[10px] text-carbon-500 truncate font-mono">
+                <div className="mt-2.5 pt-2 border-t border-carbon-800/80 text-[10px] text-carbon-500 truncate font-sans">
                   {brand.models.slice(0, 3).join(', ')}...
                 </div>
               </button>
@@ -88,7 +88,7 @@ export const BrandGrid: React.FC = () => {
         </div>
 
         {filterState.make && (
-          <div className="mt-4 flex items-center justify-between text-xs font-mono text-carbon-400 bg-carbon-950/50 p-2.5 rounded-lg border border-carbon-800">
+          <div className="mt-4 flex items-center justify-between text-xs font-sans text-carbon-400 bg-carbon-950/50 p-2.5 rounded-lg border border-carbon-800">
             <span>
               Filtering catalog exclusively for manufacturer: <strong className="text-brand-400 uppercase">{filterState.make}</strong>
             </span>

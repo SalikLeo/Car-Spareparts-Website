@@ -98,13 +98,13 @@ export const AdminBrands: React.FC = () => {
             <Building2 className="w-5 h-5 text-brand-600" />
             Automobile Companies & Manufacturers Hub
           </h2>
-          <p className="text-xs text-carbon-500 font-mono mt-0.5">
+          <p className="text-xs text-carbon-500 font-sans mt-0.5">
             Add, edit, or toggle active automotive brands (Toyota, Honda, Mercedes, BMW, Audi, etc.)
           </p>
         </div>
         <button
           onClick={openAddModal}
-          className="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-bold text-xs font-mono flex items-center gap-1.5 transition-colors shadow-subtle shrink-0"
+          className="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-bold text-xs font-sans flex items-center gap-1.5 transition-colors shadow-subtle shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Automobile Company</span>
@@ -113,7 +113,7 @@ export const AdminBrands: React.FC = () => {
 
       {/* Brands Table */}
       <div className="bg-white rounded-xl border border-carbon-200 shadow-card overflow-hidden">
-        <div className="overflow-x-auto font-mono text-xs">
+        <div className="overflow-x-auto font-sans text-xs">
           <table className="w-full text-left">
             <thead className="bg-carbon-50 text-carbon-600 border-b border-carbon-200">
               <tr>
@@ -146,7 +146,7 @@ export const AdminBrands: React.FC = () => {
                           <div className="font-bold text-sm text-carbon-900 leading-tight">
                             {brand.name}
                           </div>
-                          <div className="text-[11px] text-carbon-400 font-mono">
+                          <div className="text-[11px] text-carbon-400 font-sans">
                             Est. {brand.founded}
                           </div>
                         </div>
@@ -244,7 +244,7 @@ export const AdminBrands: React.FC = () => {
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Company / Make Name *
                   </label>
                   <input
@@ -258,7 +258,7 @@ export const AdminBrands: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Country of Origin *
                   </label>
                   <input
@@ -272,7 +272,7 @@ export const AdminBrands: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Founded Year
                   </label>
                   <input
@@ -284,7 +284,7 @@ export const AdminBrands: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Market Tier
                   </label>
                   <select
@@ -299,7 +299,7 @@ export const AdminBrands: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Supported Models (Comma-separated) *
                   </label>
                   <input
@@ -313,7 +313,7 @@ export const AdminBrands: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Logo / Badge Image URL
                   </label>
                   <input
@@ -325,7 +325,7 @@ export const AdminBrands: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Company Description
                   </label>
                   <textarea

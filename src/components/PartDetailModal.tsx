@@ -32,10 +32,10 @@ export const PartDetailModal: React.FC = () => {
         {/* Header Bar */}
         <div className="bg-carbon-900 text-white px-6 py-4 flex items-center justify-between border-b border-carbon-800">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs bg-brand-600 px-2 py-0.5 rounded uppercase tracking-wider font-semibold">
+            <span className="font-sans text-xs bg-brand-600 px-2 py-0.5 rounded uppercase tracking-wider font-semibold">
               OEM SPECIFICATION SHEET
             </span>
-            <span className="font-mono text-xs text-carbon-400">
+            <span className="font-sans text-xs text-carbon-400">
               SKU: {part.sku}
             </span>
           </div>
@@ -64,10 +64,10 @@ export const PartDetailModal: React.FC = () => {
 
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider bg-carbon-100 text-carbon-700 px-2 py-0.5 rounded border border-carbon-200">
+                <span className="text-xs font-sans font-bold uppercase tracking-wider bg-carbon-100 text-carbon-700 px-2 py-0.5 rounded border border-carbon-200">
                   {part.partManufacturer}
                 </span>
-                <span className="text-xs font-mono text-carbon-500">
+                <span className="text-xs font-sans text-carbon-500">
                   OEM Ref: #{part.oemNumber}
                 </span>
               </div>
@@ -76,7 +76,7 @@ export const PartDetailModal: React.FC = () => {
                 {part.title}
               </h3>
 
-              <div className="flex items-center gap-3 text-xs font-mono">
+              <div className="flex items-center gap-3 text-xs font-sans">
                 <div className="flex items-center gap-1 text-amber-500">
                   <Star className="w-4 h-4 fill-current" />
                   <span className="font-bold text-carbon-800">{part.rating}</span>
@@ -89,16 +89,16 @@ export const PartDetailModal: React.FC = () => {
               {/* Price & Stock bar */}
               <div className="p-3.5 rounded-xl bg-carbon-50 border border-carbon-200 flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] text-carbon-500 uppercase tracking-wider font-mono">Exchange Price</div>
-                  <div className="text-2xl font-extrabold font-mono text-carbon-950">
+                  <div className="text-[10px] text-carbon-500 uppercase tracking-wider font-sans">Exchange Price</div>
+                  <div className="text-2xl font-extrabold font-sans text-carbon-950">
                     ${part.price.toFixed(2)}
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs font-mono px-2 py-1 rounded font-medium bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  <span className="text-xs font-sans px-2 py-1 rounded font-medium bg-emerald-100 text-emerald-800 border border-emerald-200">
                     {part.stock > 0 ? `In Stock (${part.stock} units)` : 'Out of Stock'}
                   </span>
-                  <div className="text-[11px] text-carbon-500 mt-1 font-mono">
+                  <div className="text-[11px] text-carbon-500 mt-1 font-sans">
                     Dispatches in {part.shipsInDays} business day
                   </div>
                 </div>
@@ -106,7 +106,7 @@ export const PartDetailModal: React.FC = () => {
 
               {/* Vehicle Compatibility Banner */}
               <div
-                className={`p-3 rounded-lg border text-xs font-mono flex items-start gap-2.5 ${
+                className={`p-3 rounded-lg border text-xs font-sans flex items-start gap-2.5 ${
                   garageVehicle
                     ? compatibility.fits
                       ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
@@ -149,7 +149,7 @@ export const PartDetailModal: React.FC = () => {
 
           {/* Description & Features */}
           <div className="space-y-2">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-carbon-500 flex items-center gap-1.5">
+            <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-carbon-500 flex items-center gap-1.5">
               <FileText className="w-3.5 h-3.5" />
               Engineering Overview
             </h4>
@@ -168,10 +168,10 @@ export const PartDetailModal: React.FC = () => {
 
           {/* Technical Specifications Table */}
           <div>
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-carbon-500 mb-2">
+            <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-carbon-500 mb-2">
               Factory Specifications
             </h4>
-            <div className="bg-carbon-50 border border-carbon-200 rounded-xl overflow-hidden font-mono text-xs">
+            <div className="bg-carbon-50 border border-carbon-200 rounded-xl overflow-hidden font-sans text-xs">
               <table className="w-full text-left">
                 <tbody>
                   {Object.entries(part.specifications).map(([key, val], idx) => (
@@ -208,12 +208,12 @@ export const PartDetailModal: React.FC = () => {
 
           {/* Compatible Vehicles List */}
           <div>
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-carbon-500 mb-2">
+            <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-carbon-500 mb-2">
               Certified Vehicle Application Guide
             </h4>
             <div className="border border-carbon-200 rounded-xl overflow-hidden text-xs">
               <table className="w-full text-left">
-                <thead className="bg-carbon-100 font-mono text-carbon-600 border-b border-carbon-200">
+                <thead className="bg-carbon-100 font-sans text-carbon-600 border-b border-carbon-200">
                   <tr>
                     <th className="px-3.5 py-2">Make</th>
                     <th className="px-3.5 py-2">Model</th>
@@ -221,7 +221,7 @@ export const PartDetailModal: React.FC = () => {
                     <th className="px-3.5 py-2">Engine / Trims</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-carbon-200 font-mono text-[11px]">
+                <tbody className="divide-y divide-carbon-200 font-sans text-[11px]">
                   {part.compatibleVehicles.map((cv, i) => (
                     <tr key={i} className="hover:bg-carbon-50">
                       <td className="px-3.5 py-2 font-bold text-carbon-900">{cv.make}</td>
@@ -238,7 +238,7 @@ export const PartDetailModal: React.FC = () => {
 
         {/* Footer actions */}
         <div className="bg-carbon-100 px-6 py-4 border-t border-carbon-200 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-mono text-carbon-600">
+          <div className="flex items-center gap-2 text-xs font-sans text-carbon-600">
             <Truck className="w-4 h-4 text-brand-600" />
             <span>Fast Worldwide Courier Delivery</span>
           </div>

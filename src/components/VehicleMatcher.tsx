@@ -88,7 +88,7 @@ export const VehicleMatcher: React.FC = () => {
           {/* Header Row */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-carbon-800">
             <div>
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-mono font-medium mb-1.5">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-sans font-medium mb-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 CENTRAL VEHICLE SPECIFICATION ENGINE
               </div>
@@ -101,7 +101,7 @@ export const VehicleMatcher: React.FC = () => {
             </div>
 
             {/* Mode Tabs */}
-            <div className="flex items-center bg-carbon-900 p-1 rounded-lg border border-carbon-800 self-start md:self-auto font-mono text-xs">
+            <div className="flex items-center bg-carbon-900 p-1 rounded-lg border border-carbon-800 self-start md:self-auto font-sans text-xs">
               <button
                 onClick={() => setActiveTab('dropdown')}
                 className={`px-3 py-1.5 rounded transition-colors ${
@@ -131,7 +131,7 @@ export const VehicleMatcher: React.FC = () => {
             <form onSubmit={handleApplyVehicle} className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
               {/* Year */}
               <div>
-                <label className="block text-xs font-medium text-carbon-300 uppercase tracking-wider mb-1.5 font-mono">
+                <label className="block text-xs font-medium text-carbon-300 uppercase tracking-wider mb-1.5 font-sans">
                   1. Year
                 </label>
                 <select
@@ -150,7 +150,7 @@ export const VehicleMatcher: React.FC = () => {
 
               {/* Make / Brand */}
               <div>
-                <label className="block text-xs font-medium text-carbon-300 uppercase tracking-wider mb-1.5 font-mono">
+                <label className="block text-xs font-medium text-carbon-300 uppercase tracking-wider mb-1.5 font-sans">
                   2. Make (Company)
                 </label>
                 <select
@@ -172,7 +172,7 @@ export const VehicleMatcher: React.FC = () => {
 
               {/* Model */}
               <div>
-                <label className="block text-xs font-medium text-carbon-300 uppercase tracking-wider mb-1.5 font-mono">
+                <label className="block text-xs font-medium text-carbon-300 uppercase tracking-wider mb-1.5 font-sans">
                   3. Model
                 </label>
                 <select
@@ -196,7 +196,7 @@ export const VehicleMatcher: React.FC = () => {
 
               {/* Engine Spec (Optional) */}
               <div>
-                <label className="block text-xs font-medium text-carbon-300 uppercase tracking-wider mb-1.5 font-mono">
+                <label className="block text-xs font-medium text-carbon-300 uppercase tracking-wider mb-1.5 font-sans">
                   4. Engine / Trim (Opt.)
                 </label>
                 <input
@@ -240,7 +240,7 @@ export const VehicleMatcher: React.FC = () => {
                   value={vinInput}
                   onChange={e => setVinInput(e.target.value.toUpperCase())}
                   maxLength={17}
-                  className="w-full font-mono uppercase bg-carbon-900 border border-carbon-700 text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-500 focus:outline-none"
+                  className="w-full font-sans uppercase bg-carbon-900 border border-carbon-700 text-white text-sm rounded-lg px-4 py-2.5 focus:border-brand-500 focus:outline-none"
                 />
               </div>
               <button
@@ -266,11 +266,11 @@ export const VehicleMatcher: React.FC = () => {
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>
-                  Currently filtering for: <strong className="text-white font-mono">{garageVehicle.year} {garageVehicle.make} {garageVehicle.model}</strong>
+                  Currently filtering for: <strong className="text-white font-sans">{garageVehicle.year} {garageVehicle.make} {garageVehicle.model}</strong>
                   {garageVehicle.engine && ` (${garageVehicle.engine})`}
                 </span>
               </div>
-              <span className="text-[11px] text-emerald-400 font-mono hidden sm:inline">
+              <span className="text-[11px] text-emerald-400 font-sans hidden sm:inline">
                 [Guaranteed Fit Badges Active]
               </span>
             </div>

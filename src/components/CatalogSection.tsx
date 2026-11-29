@@ -118,13 +118,13 @@ export const CatalogSection: React.FC = () => {
         {/* Category Pills Slider / Bar */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-carbon-500">
+            <span className="text-xs font-sans font-bold uppercase tracking-wider text-carbon-500">
               EXPLORE BY COMPONENT SYSTEM
             </span>
             {filterState.category && (
               <button
                 onClick={() => selectCategoryQuickFilter('')}
-                className="text-xs font-mono text-brand-600 hover:text-brand-700 flex items-center gap-1"
+                className="text-xs font-sans text-brand-600 hover:text-brand-700 flex items-center gap-1"
               >
                 Clear Category Filter
               </button>
@@ -174,7 +174,7 @@ export const CatalogSection: React.FC = () => {
               </div>
               <button
                 onClick={resetFilters}
-                className="text-xs font-mono text-carbon-500 hover:text-carbon-800 flex items-center gap-1"
+                className="text-xs font-sans text-carbon-500 hover:text-carbon-800 flex items-center gap-1"
                 title="Reset all filters"
               >
                 <RotateCcw className="w-3 h-3" /> Reset
@@ -183,7 +183,7 @@ export const CatalogSection: React.FC = () => {
 
             {/* Automobile Make Filter */}
             <div>
-              <label className="block text-xs font-mono font-bold uppercase tracking-wider text-carbon-700 mb-2">
+              <label className="block text-xs font-sans font-bold uppercase tracking-wider text-carbon-700 mb-2">
                 Automobile Make
               </label>
               <select
@@ -202,7 +202,7 @@ export const CatalogSection: React.FC = () => {
 
             {/* Condition Filter */}
             <div>
-              <label className="block text-xs font-mono font-bold uppercase tracking-wider text-carbon-700 mb-2">
+              <label className="block text-xs font-sans font-bold uppercase tracking-wider text-carbon-700 mb-2">
                 Certification / Condition
               </label>
               <select
@@ -220,7 +220,7 @@ export const CatalogSection: React.FC = () => {
 
             {/* Price Range */}
             <div>
-              <div className="flex items-center justify-between text-xs font-mono mb-2">
+              <div className="flex items-center justify-between text-xs font-sans mb-2">
                 <span className="font-bold uppercase tracking-wider text-carbon-700">Max Price</span>
                 <span className="font-bold text-brand-600">${filterState.maxPrice}</span>
               </div>
@@ -233,7 +233,7 @@ export const CatalogSection: React.FC = () => {
                 onChange={e => setFilterState(prev => ({ ...prev, maxPrice: Number(e.target.value) }))}
                 className="w-full accent-brand-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] font-mono text-carbon-400 mt-1">
+              <div className="flex justify-between text-[10px] font-sans text-carbon-400 mt-1">
                 <span>$20</span>
                 <span>$250</span>
                 <span>$500+</span>
@@ -255,7 +255,7 @@ export const CatalogSection: React.FC = () => {
 
             {/* Garage vehicle status & guaranteed fitment toggle */}
             {garageVehicle && (
-              <div className="p-3.5 bg-emerald-50 border border-emerald-300 rounded-xl text-xs font-mono text-emerald-900 space-y-2">
+              <div className="p-3.5 bg-emerald-50 border border-emerald-300 rounded-xl text-xs font-sans text-emerald-900 space-y-2">
                 <div className="flex items-center justify-between font-bold">
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -284,7 +284,7 @@ export const CatalogSection: React.FC = () => {
           {/* Product Grid Area */}
           <div className="lg:col-span-3 space-y-5">
             {/* Control Bar: Results count, active tags, sorting */}
-            <div className="bg-white p-4 rounded-2xl border border-carbon-200 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs">
+            <div className="bg-white p-4 rounded-2xl border border-carbon-200 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans text-xs">
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setMobileFilterOpen(true)}
@@ -379,7 +379,7 @@ export const CatalogSection: React.FC = () => {
 
               {/* Mobile Make */}
               <div>
-                <label className="block text-xs font-mono font-bold uppercase text-carbon-700 mb-1.5">
+                <label className="block text-xs font-sans font-bold uppercase text-carbon-700 mb-1.5">
                   Make
                 </label>
                 <select
@@ -398,7 +398,7 @@ export const CatalogSection: React.FC = () => {
 
               {/* Mobile Category */}
               <div>
-                <label className="block text-xs font-mono font-bold uppercase text-carbon-700 mb-1.5">
+                <label className="block text-xs font-sans font-bold uppercase text-carbon-700 mb-1.5">
                   Category
                 </label>
                 <select
@@ -417,7 +417,7 @@ export const CatalogSection: React.FC = () => {
 
               {/* Max price */}
               <div>
-                <div className="flex justify-between text-xs font-mono mb-1">
+                <div className="flex justify-between text-xs font-sans mb-1">
                   <span className="font-bold text-carbon-700">Max Price:</span>
                   <span className="text-brand-600 font-bold">${filterState.maxPrice}</span>
                 </div>

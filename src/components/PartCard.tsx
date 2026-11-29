@@ -31,18 +31,18 @@ export const PartCard: React.FC<PartCardProps> = ({ part }) => {
         {/* Top Badges */}
         <div className="flex items-center justify-between gap-2 mb-2">
           {/* Condition Tag */}
-          <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-carbon-800 text-carbon-100 tracking-wider">
+          <span className="text-[10px] font-sans font-medium px-2 py-0.5 rounded bg-carbon-800 text-carbon-100 tracking-wider">
             {part.condition}
           </span>
 
           {/* Stock Tag */}
           {part.stock > 0 ? (
-            <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+            <span className="text-[10px] font-sans font-medium px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               {part.stock <= 5 ? `Low Stock (${part.stock})` : 'In Stock'}
             </span>
           ) : (
-            <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-ruby-50 text-ruby-700 border border-ruby-200">
+            <span className="text-[10px] font-sans font-medium px-2 py-0.5 rounded bg-ruby-50 text-ruby-700 border border-ruby-200">
               Out of Stock
             </span>
           )}
@@ -74,7 +74,7 @@ export const PartCard: React.FC<PartCardProps> = ({ part }) => {
         {/* Vehicle Fitment Result Bar */}
         {garageVehicle && (
           <div
-            className={`mt-2.5 text-[11px] p-1.5 rounded font-mono flex items-center gap-1.5 ${
+            className={`mt-2.5 text-[11px] p-1.5 rounded font-sans flex items-center gap-1.5 ${
               compatibility.fits
                 ? 'bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium'
                 : 'bg-amber-50 border border-amber-200 text-amber-800'
@@ -99,7 +99,7 @@ export const PartCard: React.FC<PartCardProps> = ({ part }) => {
       <div className="p-4 flex-1 flex flex-col justify-between">
         <div>
           {/* Manufacturer & OEM code */}
-          <div className="flex items-center justify-between text-xs font-mono text-carbon-500 mb-1">
+          <div className="flex items-center justify-between text-xs font-sans text-carbon-500 mb-1">
             <span className="font-semibold text-carbon-800 uppercase tracking-wider">
               {part.partManufacturer}
             </span>
@@ -117,7 +117,7 @@ export const PartCard: React.FC<PartCardProps> = ({ part }) => {
           </h4>
 
           {/* Category & Key Specification chips */}
-          <div className="mt-2.5 flex flex-wrap gap-1 text-[11px] font-mono text-carbon-600">
+          <div className="mt-2.5 flex flex-wrap gap-1 text-[11px] font-sans text-carbon-600">
             <span className="bg-carbon-100 px-2 py-0.5 rounded border border-carbon-200">
               {part.category}
             </span>
@@ -134,12 +134,12 @@ export const PartCard: React.FC<PartCardProps> = ({ part }) => {
 
         {/* Rating & Ships in */}
         <div className="mt-3 pt-3 border-t border-carbon-100 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-1 text-amber-500 font-mono">
+          <div className="flex items-center gap-1 text-amber-500 font-sans">
             <Star className="w-3.5 h-3.5 fill-current" />
             <span className="font-bold text-carbon-800">{part.rating.toFixed(1)}</span>
             <span className="text-carbon-400">({part.reviewCount})</span>
           </div>
-          <div className="flex items-center gap-1 text-carbon-500 font-mono text-[11px]">
+          <div className="flex items-center gap-1 text-carbon-500 font-sans text-[11px]">
             <Clock className="w-3 h-3 text-carbon-400" />
             Ships in {part.shipsInDays}d
           </div>
@@ -148,13 +148,13 @@ export const PartCard: React.FC<PartCardProps> = ({ part }) => {
         {/* Pricing & Add to Cart Action */}
         <div className="mt-3 pt-3 border-t border-carbon-200 flex items-center justify-between gap-3">
           <div>
-            <div className="text-[10px] text-carbon-400 uppercase tracking-wider font-mono">Direct Price</div>
+            <div className="text-[10px] text-carbon-400 uppercase tracking-wider font-sans">Direct Price</div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold font-mono text-carbon-900">
+              <span className="text-lg font-bold font-sans text-carbon-900">
                 ${part.price.toFixed(2)}
               </span>
               {part.originalPrice && (
-                <span className="text-xs text-carbon-400 line-through font-mono">
+                <span className="text-xs text-carbon-400 line-through font-sans">
                   ${part.originalPrice.toFixed(2)}
                 </span>
               )}

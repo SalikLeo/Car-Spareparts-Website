@@ -101,13 +101,13 @@ export const CheckoutModal: React.FC = () => {
               <h4 className="text-2xl font-black text-carbon-900 tracking-tight">
                 Order Successfully Placed!
               </h4>
-              <p className="text-sm text-carbon-600 mt-1 font-mono">
+              <p className="text-sm text-carbon-600 mt-1 font-sans">
                 Order Tracking ID: <span className="text-brand-600 font-bold">{completedOrder.orderNumber}</span>
               </p>
             </div>
 
             {/* Receipt Summary Card */}
-            <div className="bg-carbon-50 border border-carbon-200 rounded-xl p-4 sm:p-5 font-mono text-xs space-y-3">
+            <div className="bg-carbon-50 border border-carbon-200 rounded-xl p-4 sm:p-5 font-sans text-xs space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-carbon-200 text-carbon-500">
                 <span>DATE: {new Date(completedOrder.createdAt).toLocaleString()}</span>
                 <span>STATUS: <strong className="text-emerald-700">{completedOrder.status}</strong></span>
@@ -163,7 +163,7 @@ export const CheckoutModal: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <button
                 onClick={handleGoToAdminOrders}
-                className="flex-1 py-3 bg-carbon-900 hover:bg-carbon-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-colors font-mono"
+                className="flex-1 py-3 bg-carbon-900 hover:bg-carbon-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-colors font-sans"
               >
                 <Receipt className="w-4 h-4 text-brand-400" />
                 <span>Verify Commission in Admin Ledger</span>
@@ -182,7 +182,7 @@ export const CheckoutModal: React.FC = () => {
           <form onSubmit={handleSubmit} className="p-6 space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                   Full Customer Name *
                 </label>
                 <input
@@ -195,7 +195,7 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                   Email Address *
                 </label>
                 <input
@@ -208,7 +208,7 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                   Phone Number *
                 </label>
                 <input
@@ -221,7 +221,7 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                   Payment Method
                 </label>
                 <select
@@ -236,7 +236,7 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                   Delivery Destination Address *
                 </label>
                 <input
@@ -250,7 +250,7 @@ export const CheckoutModal: React.FC = () => {
             </div>
 
             {/* Order Overview Mini Card */}
-            <div className="bg-carbon-50 p-4 rounded-xl border border-carbon-200 text-xs font-mono space-y-1.5">
+            <div className="bg-carbon-50 p-4 rounded-xl border border-carbon-200 text-xs font-sans space-y-1.5">
               <div className="flex justify-between text-carbon-600">
                 <span>Items Subtotal ({cart.length} types):</span>
                 <span>${cartTotal.toFixed(2)}</span>
@@ -270,7 +270,7 @@ export const CheckoutModal: React.FC = () => {
             </div>
 
             {/* Commission Notice */}
-            <div className="p-3 bg-brand-50/70 border border-brand-200 rounded-lg text-xs font-mono text-brand-900 flex items-center justify-between">
+            <div className="p-3 bg-brand-50/70 border border-brand-200 rounded-lg text-xs font-sans text-brand-900 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-brand-600" />
                 Includes {commissionSettings.globalRatePercent}% Platform Guarantee Escrow

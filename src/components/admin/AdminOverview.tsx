@@ -23,7 +23,7 @@ export const AdminOverview: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner: Commission Status Bar */}
-      <div className="bg-carbon-900 border border-carbon-800 text-white rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs shadow-card">
+      <div className="bg-carbon-900 border border-carbon-800 text-white rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-sans text-xs shadow-card">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-lg bg-brand-600 flex items-center justify-center text-white shrink-0">
             <Percent className="w-5 h-5" />
@@ -49,48 +49,48 @@ export const AdminOverview: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Platform Commission Revenue */}
         <div className="bg-white p-5 rounded-xl border border-carbon-200 shadow-card">
-          <div className="flex items-center justify-between text-carbon-500 font-mono text-xs mb-2">
+          <div className="flex items-center justify-between text-carbon-500 font-sans text-xs mb-2">
             <span>YOUR COMMISSION EARNED</span>
             <div className="p-1.5 rounded-md bg-emerald-50 text-emerald-600">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black font-mono text-emerald-600 tracking-tight">
+          <div className="text-2xl font-black font-sans text-emerald-600 tracking-tight">
             ${totalPlatformCommission.toFixed(2)}
           </div>
-          <div className="mt-2 text-[11px] font-mono text-carbon-500 flex items-center gap-1">
+          <div className="mt-2 text-[11px] font-sans text-carbon-500 flex items-center gap-1">
             <span className="text-emerald-700 font-bold">100% captured</span> from {orders.length} orders
           </div>
         </div>
 
         {/* Gross Sales Volume */}
         <div className="bg-white p-5 rounded-xl border border-carbon-200 shadow-card">
-          <div className="flex items-center justify-between text-carbon-500 font-mono text-xs mb-2">
+          <div className="flex items-center justify-between text-carbon-500 font-sans text-xs mb-2">
             <span>GROSS ORDER VOLUME (GMV)</span>
             <div className="p-1.5 rounded-md bg-carbon-100 text-carbon-700">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black font-mono text-carbon-900 tracking-tight">
+          <div className="text-2xl font-black font-sans text-carbon-900 tracking-tight">
             ${totalGrossSales.toFixed(2)}
           </div>
-          <div className="mt-2 text-[11px] font-mono text-carbon-500">
+          <div className="mt-2 text-[11px] font-sans text-carbon-500">
             Supplier Payouts: ${totalVendorPayouts.toFixed(2)}
           </div>
         </div>
 
         {/* Automobile Companies Managed */}
         <div className="bg-white p-5 rounded-xl border border-carbon-200 shadow-card">
-          <div className="flex items-center justify-between text-carbon-500 font-mono text-xs mb-2">
+          <div className="flex items-center justify-between text-carbon-500 font-sans text-xs mb-2">
             <span>AUTOMOBILE COMPANIES</span>
             <div className="p-1.5 rounded-md bg-brand-50 text-brand-600">
               <Building2 className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black font-mono text-carbon-900 tracking-tight">
+          <div className="text-2xl font-black font-sans text-carbon-900 tracking-tight">
             {activeBrandsCount} <span className="text-sm font-normal text-carbon-400">/ {brands.length}</span>
           </div>
-          <div className="mt-2 text-[11px] font-mono text-carbon-500 flex items-center justify-between">
+          <div className="mt-2 text-[11px] font-sans text-carbon-500 flex items-center justify-between">
             <span>Toyota, Honda, Mercedes...</span>
             <button
               onClick={() => setAdminTab('brands')}
@@ -103,16 +103,16 @@ export const AdminOverview: React.FC = () => {
 
         {/* Total Spare Parts Catalog */}
         <div className="bg-white p-5 rounded-xl border border-carbon-200 shadow-card">
-          <div className="flex items-center justify-between text-carbon-500 font-mono text-xs mb-2">
+          <div className="flex items-center justify-between text-carbon-500 font-sans text-xs mb-2">
             <span>CATALOG SKUS & STOCK</span>
             <div className="p-1.5 rounded-md bg-precision-blue/10 text-precision-blue">
               <Package className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black font-mono text-carbon-900 tracking-tight">
+          <div className="text-2xl font-black font-sans text-carbon-900 tracking-tight">
             {totalSkus} <span className="text-sm font-normal text-carbon-400">SKUs</span>
           </div>
-          <div className="mt-2 text-[11px] font-mono text-carbon-500 flex items-center justify-between">
+          <div className="mt-2 text-[11px] font-sans text-carbon-500 flex items-center justify-between">
             <span>{totalStockUnits} units in stock</span>
             <button
               onClick={() => setAdminTab('inventory')}
@@ -131,20 +131,20 @@ export const AdminOverview: React.FC = () => {
           <div className="p-5 border-b border-carbon-200 flex items-center justify-between">
             <div>
               <h3 className="font-bold text-sm text-carbon-900">Recent Customer Sales & Commission Cut</h3>
-              <p className="text-xs text-carbon-500 font-mono mt-0.5">
+              <p className="text-xs text-carbon-500 font-sans mt-0.5">
                 Every sale automatically apportions your platform fee
               </p>
             </div>
             <button
               onClick={() => setAdminTab('orders')}
-              className="text-xs font-mono font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1"
+              className="text-xs font-sans font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1"
             >
               <span>View Full Ledger</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="overflow-x-auto font-mono text-xs">
+          <div className="overflow-x-auto font-sans text-xs">
             <table className="w-full text-left">
               <thead className="bg-carbon-50 text-carbon-600 border-b border-carbon-200">
                 <tr>
@@ -163,7 +163,7 @@ export const AdminOverview: React.FC = () => {
                     </td>
                     <td className="px-4 py-3 font-sans">
                       <div className="font-semibold text-carbon-900">{ord.customerName}</div>
-                      <div className="text-[11px] text-carbon-500 font-mono">{ord.carInfo}</div>
+                      <div className="text-[11px] text-carbon-500 font-sans">{ord.carInfo}</div>
                     </td>
                     <td className="px-4 py-3 font-bold">
                       ${ord.subtotal.toFixed(2)}
@@ -187,7 +187,7 @@ export const AdminOverview: React.FC = () => {
         <div className="bg-white rounded-xl border border-carbon-200 shadow-card p-5 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-carbon-200">
             <h3 className="font-bold text-sm text-carbon-900">Companies Overview</h3>
-            <span className="text-xs font-mono text-carbon-500">{brands.length} Total</span>
+            <span className="text-xs font-sans text-carbon-500">{brands.length} Total</span>
           </div>
 
           <div className="space-y-3">
@@ -196,7 +196,7 @@ export const AdminOverview: React.FC = () => {
                 p => p.brandId.toLowerCase() === brand.id.toLowerCase()
               );
               return (
-                <div key={brand.id} className="flex items-center justify-between text-xs font-mono p-2.5 rounded-lg bg-carbon-50 border border-carbon-200/60">
+                <div key={brand.id} className="flex items-center justify-between text-xs font-sans p-2.5 rounded-lg bg-carbon-50 border border-carbon-200/60">
                   <div className="flex items-center gap-2.5">
                     <img
                       src={brand.logo}
@@ -218,7 +218,7 @@ export const AdminOverview: React.FC = () => {
 
           <button
             onClick={() => setAdminTab('brands')}
-            className="w-full py-2 bg-carbon-100 hover:bg-carbon-200 text-carbon-800 rounded-lg text-xs font-mono font-semibold transition-colors"
+            className="w-full py-2 bg-carbon-100 hover:bg-carbon-200 text-carbon-800 rounded-lg text-xs font-sans font-semibold transition-colors"
           >
             Manage All {brands.length} Companies &rarr;
           </button>

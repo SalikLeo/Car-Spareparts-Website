@@ -158,13 +158,13 @@ export const AdminInventory: React.FC = () => {
             <Package className="w-5 h-5 text-brand-600" />
             Spare Parts Inventory & Catalog Manager
           </h2>
-          <p className="text-xs text-carbon-500 font-mono mt-0.5">
+          <p className="text-xs text-carbon-500 font-sans mt-0.5">
             Manage spare part listings, OEM interchange numbers, stock levels, and prices
           </p>
         </div>
         <button
           onClick={openAddModal}
-          className="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-bold text-xs font-mono flex items-center gap-1.5 transition-colors shadow-subtle shrink-0"
+          className="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-bold text-xs font-sans flex items-center gap-1.5 transition-colors shadow-subtle shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Spare Part</span>
@@ -200,7 +200,7 @@ export const AdminInventory: React.FC = () => {
 
       {/* Parts Table */}
       <div className="bg-white rounded-xl border border-carbon-200 shadow-card overflow-hidden">
-        <div className="overflow-x-auto font-mono text-xs">
+        <div className="overflow-x-auto font-sans text-xs">
           <table className="w-full text-left">
             <thead className="bg-carbon-50 text-carbon-600 border-b border-carbon-200">
               <tr>
@@ -228,7 +228,7 @@ export const AdminInventory: React.FC = () => {
                         <div className="font-bold text-xs text-carbon-900 leading-snug line-clamp-1 max-w-xs">
                           {part.title}
                         </div>
-                        <div className="text-[11px] text-carbon-400 font-mono">
+                        <div className="text-[11px] text-carbon-400 font-sans">
                           Mfr: {part.partManufacturer} &bull; {part.condition}
                         </div>
                       </div>
@@ -332,7 +332,7 @@ export const AdminInventory: React.FC = () => {
             <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Spare Part Title *
                   </label>
                   <input
@@ -346,7 +346,7 @@ export const AdminInventory: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Automobile Make Company *
                   </label>
                   <select
@@ -363,7 +363,7 @@ export const AdminInventory: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Component Category *
                   </label>
                   <select
@@ -383,7 +383,7 @@ export const AdminInventory: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     OEM Part Number *
                   </label>
                   <input
@@ -392,24 +392,24 @@ export const AdminInventory: React.FC = () => {
                     placeholder="e.g. 04465-33470"
                     value={formData.oemNumber}
                     onChange={e => setFormData({ ...formData, oemNumber: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-mono"
+                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-sans"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Internal SKU
                   </label>
                   <input
                     type="text"
                     value={formData.sku}
                     onChange={e => setFormData({ ...formData, sku: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-mono"
+                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-sans"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Part Manufacturer / Brand
                   </label>
                   <input
@@ -422,7 +422,7 @@ export const AdminInventory: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Condition Standard
                   </label>
                   <select
@@ -438,7 +438,7 @@ export const AdminInventory: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Selling Price ($) *
                   </label>
                   <input
@@ -447,12 +447,12 @@ export const AdminInventory: React.FC = () => {
                     required
                     value={formData.price}
                     onChange={e => setFormData({ ...formData, price: parseFloat(e.target.value) || 0 })}
-                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-mono"
+                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-sans"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Initial Stock Count *
                   </label>
                   <input
@@ -460,12 +460,12 @@ export const AdminInventory: React.FC = () => {
                     required
                     value={formData.stock}
                     onChange={e => setFormData({ ...formData, stock: parseInt(e.target.value) || 0 })}
-                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-mono"
+                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-sans"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Image URL
                   </label>
                   <input
@@ -477,7 +477,7 @@ export const AdminInventory: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-mono font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
                     Technical Overview
                   </label>
                   <textarea

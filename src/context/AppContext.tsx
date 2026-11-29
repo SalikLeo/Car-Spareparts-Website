@@ -130,12 +130,76 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return saved ? JSON.parse(saved) : null;
   });
 
+  // Initialize route from current URL path (/admin, /admin/brands, etc.)
+  const initialRoute = React.useMemo(() => {
+    if (typeof window === 'undefined') return { mode: 'store' as const, tab: 'overview' as const };
+    const path = window.location.pathname.toLowerCase();
+    const hash = window.location.hash.toLowerCase();
+    const search = window.location.search.toLowerCase();
+
+    const isAdmin = path.includes('/admin') || hash.includes('admin') || search.includes('admin');
+    if (!isAdmin) return { mode: 'store' as const, tab: 'overview' as const };
+
+    let tab: 'overview' | 'brands' | 'inventory' | 'orders' | 'commission' = 'overview';
+    if (path.includes('/brands') || hash.includes('brand')) tab = 'brands';
+    else if (path.includes('/inventory') || hash.includes('inventory')) tab = 'inventory';
+    else if (path.includes('/orders') || hash.includes('order')) tab = 'orders';
+    else if (path.includes('/commission') || hash.includes('commission') || path.includes('/settings')) tab = 'commission';
+
+    return { mode: 'admin' as const, tab };
+  }, []);
+
   // UI state
-  const [viewMode, setViewMode] = useState<'store' | 'admin'>('store');
-  const [adminTab, setAdminTab] = useState<'overview' | 'brands' | 'inventory' | 'orders' | 'commission'>('overview');
+  const [viewMode, setViewModeState] = useState<'store' | 'admin'>(initialRoute.mode);
+  const [adminTab, setAdminTabState] = useState<'overview' | 'brands' | 'inventory' | 'orders' | 'commission'>(initialRoute.tab);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [selectedPartForModal, setSelectedPartForModal] = useState<SparePart | null>(null);
+
+  // Synchronize URL with viewMode & adminTab
+  const setViewMode = (mode: 'store' | 'admin') => {
+    setViewModeState(mode);
+    if (typeof window !== 'undefined') {
+      const targetUrl = mode === 'admin' ? (adminTab === 'overview' ? '/admin' : `/admin/${adminTab}`) : '/';
+      if (window.location.pathname !== targetUrl) {
+        window.history.pushState({ mode, tab: adminTab }, '', targetUrl);
+      }
+    }
+  };
+
+  const setAdminTab = (tab: 'overview' | 'brands' | 'inventory' | 'orders' | 'commission') => {
+    setAdminTabState(tab);
+    if (typeof window !== 'undefined' && viewMode === 'admin') {
+      const targetUrl = tab === 'overview' ? '/admin' : `/admin/${tab}`;
+      if (window.location.pathname !== targetUrl) {
+        window.history.pushState({ mode: 'admin', tab }, '', targetUrl);
+      }
+    }
+  };
+
+  // Listen to popstate (browser back/forward button)
+  useEffect(() => {
+    const handlePopState = () => {
+      const path = window.location.pathname.toLowerCase();
+      const hash = window.location.hash.toLowerCase();
+      const search = window.location.search.toLowerCase();
+      const isAdmin = path.includes('/admin') || hash.includes('admin') || search.includes('admin');
+
+      if (isAdmin) {
+        setViewModeState('admin');
+        if (path.includes('/brands') || hash.includes('brand')) setAdminTabState('brands');
+        else if (path.includes('/inventory') || hash.includes('inventory')) setAdminTabState('inventory');
+        else if (path.includes('/orders') || hash.includes('order')) setAdminTabState('orders');
+        else if (path.includes('/commission') || hash.includes('commission')) setAdminTabState('commission');
+        else setAdminTabState('overview');
+      } else {
+        setViewModeState('store');
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Filter State
   const initialFilterState: FilterState = {

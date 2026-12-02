@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
+import { formatMoney } from '../utils/formatters';
 import {
   X,
   ShieldCheck,
@@ -9,37 +10,50 @@ import {
   Wrench,
   Star,
   Building,
-  FileText
+  FileText,
+  Heart,
+  Scale
 } from 'lucide-react';
 
 export const PartDetailModal: React.FC = () => {
   const {
+    marketRegion,
     selectedPartForModal,
     setSelectedPartForModal,
     addToCart,
     garageVehicle,
-    checkPartCompatibility
+    checkPartCompatibility,
+    wishlistIds,
+    toggleWishlist,
+    compareIds,
+    toggleCompare
   } = useApp();
 
   if (!selectedPartForModal) return null;
 
   const part = selectedPartForModal;
   const compatibility = checkPartCompatibility(part, garageVehicle);
+  const isSaved = wishlistIds.includes(part.id);
+  const isComparing = compareIds.includes(part.id);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-carbon-950/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-in fade-in">
+    <div
+      data-lenis-prevent
+      className="fixed inset-0 z-50 overflow-y-auto bg-carbon-950/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+    >
       <div className="relative bg-white rounded-2xl max-w-3xl w-full border border-carbon-300 shadow-modal overflow-hidden text-carbon-900 my-8">
         {/* Header Bar */}
         <div className="bg-carbon-900 text-white px-6 py-4 flex items-center justify-between border-b border-carbon-800">
-          <div className="flex items-center gap-2">
-            <span className="font-sans text-xs bg-brand-600 px-2 py-0.5 rounded uppercase tracking-wider font-semibold">
-              OEM SPECIFICATION SHEET
+          <div className="flex items-center gap-2.5">
+            <span className="text-xs bg-brand-600 px-2.5 py-0.5 rounded font-bold uppercase tracking-wide">
+              Part Details & Fitment
             </span>
-            <span className="font-sans text-xs text-carbon-400">
+            <span className="text-xs text-carbon-400 tabular-nums">
               SKU: {part.sku}
             </span>
           </div>
           <button
+            type="button"
             onClick={() => setSelectedPartForModal(null)}
             className="p-1 rounded-lg text-carbon-400 hover:text-white hover:bg-carbon-800 transition-colors"
           >
@@ -47,66 +61,91 @@ export const PartDetailModal: React.FC = () => {
           </button>
         </div>
 
-        {/* Modal Body */}
-        <div className="p-6 max-h-[80vh] overflow-y-auto space-y-6">
-          {/* Top Hero: Image + Quick Meta */}
+        {/* Body */}
+        <div className="p-6 max-h-[78vh] overflow-y-auto space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            <div className="bg-carbon-100 rounded-xl overflow-hidden border border-carbon-200 aspect-[4/3] flex items-center justify-center">
+            <div className="bg-[#F4F6F8] rounded-xl overflow-hidden border border-carbon-200 aspect-[4/3] flex items-center justify-center">
               <img
                 src={part.image}
                 alt={part.title}
                 className="w-full h-full object-cover"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&h=450&q=80';
-                }}
               />
             </div>
 
             <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-sans font-bold uppercase tracking-wider bg-carbon-100 text-carbon-700 px-2 py-0.5 rounded border border-carbon-200">
-                  {part.partManufacturer}
-                </span>
-                <span className="text-xs font-sans text-carbon-500">
-                  OEM Ref: #{part.oemNumber}
-                </span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider bg-carbon-100 text-carbon-800 px-2 py-0.5 rounded border border-carbon-200">
+                    {part.partManufacturer}
+                  </span>
+                  <span className="text-xs text-carbon-500 tabular-nums">
+                    OEM {part.oemNumber}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(part.id)}
+                    className={`p-1.5 rounded-lg border text-xs ${
+                      isSaved ? 'bg-rose-50 border-rose-200 text-rose-600' : 'border-carbon-200 text-carbon-500'
+                    }`}
+                    title="Save Part"
+                  >
+                    <Heart className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleCompare(part.id)}
+                    className={`p-1.5 rounded-lg border text-xs ${
+                      isComparing ? 'bg-brand-50 border-brand-200 text-brand-600' : 'border-carbon-200 text-carbon-500'
+                    }`}
+                    title="Compare Part"
+                  >
+                    <Scale className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
-              <h3 className="text-lg sm:text-xl font-bold text-carbon-900 leading-snug">
+              <h3 className="text-xl font-bold text-carbon-900 leading-snug">
                 {part.title}
               </h3>
 
-              <div className="flex items-center gap-3 text-xs font-sans">
+              <div className="flex items-center gap-3 text-xs">
                 <div className="flex items-center gap-1 text-amber-500">
                   <Star className="w-4 h-4 fill-current" />
-                  <span className="font-bold text-carbon-800">{part.rating}</span>
-                  <span className="text-carbon-400">({part.reviewCount} verified reviews)</span>
+                  <span className="font-bold text-carbon-800 tabular-nums">{part.rating}</span>
+                  <span className="text-carbon-400">({part.reviewCount} reviews)</span>
                 </div>
                 <span className="text-carbon-300">|</span>
-                <span className="text-carbon-600">{part.warrantyMonths} Mo. Warranty</span>
+                <span className="text-emerald-700 font-semibold">{part.warrantyMonths / 12}-Year Warranty</span>
               </div>
 
-              {/* Price & Stock bar */}
               <div className="p-3.5 rounded-xl bg-carbon-50 border border-carbon-200 flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] text-carbon-500 uppercase tracking-wider font-sans">Exchange Price</div>
-                  <div className="text-2xl font-extrabold font-sans text-carbon-950">
-                    ${part.price.toFixed(2)}
+                  <div className="text-[11px] text-carbon-500 font-medium">Direct Price</div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-extrabold text-carbon-950 tabular-nums">
+                      {formatMoney(part.price, marketRegion)}
+                    </span>
+                    {part.originalPrice && (
+                      <span className="text-xs text-carbon-400 line-through tabular-nums">
+                        {formatMoney(part.originalPrice, marketRegion)}
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs font-sans px-2 py-1 rounded font-medium bg-emerald-100 text-emerald-800 border border-emerald-200">
-                    {part.stock > 0 ? `In Stock (${part.stock} units)` : 'Out of Stock'}
+                  <span className="text-xs px-2.5 py-1 rounded-md font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    {part.stock > 0 ? `In Stock (${part.stock})` : 'Out of Stock'}
                   </span>
-                  <div className="text-[11px] text-carbon-500 mt-1 font-sans">
-                    Dispatches in {part.shipsInDays} business day
+                  <div className="text-[11px] text-carbon-500 mt-1">
+                    {part.shipsInDays === 1 ? 'Next-day dispatch' : `Ships in ${part.shipsInDays} days`}
                   </div>
                 </div>
               </div>
 
-              {/* Vehicle Compatibility Banner */}
               <div
-                className={`p-3 rounded-lg border text-xs font-sans flex items-start gap-2.5 ${
+                className={`p-3 rounded-lg border text-xs flex items-start gap-2.5 ${
                   garageVehicle
                     ? compatibility.fits
                       ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
@@ -119,7 +158,7 @@ export const PartDetailModal: React.FC = () => {
                     <>
                       <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <div>
-                        <strong>GUARANTEED 100% FITMENT</strong>
+                        <strong>Guaranteed Fit</strong>
                         <p className="mt-0.5 text-[11px]">{compatibility.reason}</p>
                       </div>
                     </>
@@ -127,7 +166,7 @@ export const PartDetailModal: React.FC = () => {
                     <>
                       <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                       <div>
-                        <strong>POTENTIAL FITMENT MISMATCH</strong>
+                        <strong>Check Vehicle Match</strong>
                         <p className="mt-0.5 text-[11px]">{compatibility.reason}</p>
                       </div>
                     </>
@@ -136,9 +175,9 @@ export const PartDetailModal: React.FC = () => {
                   <>
                     <Wrench className="w-4 h-4 text-carbon-500 shrink-0 mt-0.5" />
                     <div>
-                      <strong>No Vehicle Selected in Garage</strong>
+                      <strong>No Car Selected</strong>
                       <p className="mt-0.5 text-[11px]">
-                        Select your vehicle on the storefront to test compatibility against this part.
+                        Pick your vehicle at the top of the page to verify exact fitment.
                       </p>
                     </div>
                   </>
@@ -147,11 +186,10 @@ export const PartDetailModal: React.FC = () => {
             </div>
           </div>
 
-          {/* Description & Features */}
           <div className="space-y-2">
-            <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-carbon-500 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-carbon-500 flex items-center gap-1.5">
               <FileText className="w-3.5 h-3.5" />
-              Engineering Overview
+              Overview & Highlights
             </h4>
             <p className="text-sm text-carbon-700 leading-relaxed">
               {part.shortDescription}
@@ -166,12 +204,11 @@ export const PartDetailModal: React.FC = () => {
             </ul>
           </div>
 
-          {/* Technical Specifications Table */}
           <div>
-            <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-carbon-500 mb-2">
-              Factory Specifications
+            <h4 className="text-xs font-bold uppercase tracking-wider text-carbon-500 mb-2">
+              Specifications
             </h4>
-            <div className="bg-carbon-50 border border-carbon-200 rounded-xl overflow-hidden font-sans text-xs">
+            <div className="bg-carbon-50 border border-carbon-200 rounded-xl overflow-hidden text-xs">
               <table className="w-full text-left">
                 <tbody>
                   {Object.entries(part.specifications).map(([key, val], idx) => (
@@ -186,18 +223,18 @@ export const PartDetailModal: React.FC = () => {
                   ))}
                   <tr className="bg-white border-t border-carbon-200">
                     <td className="px-4 py-2.5 font-medium text-carbon-600 border-r border-carbon-200">
-                      Shipping Weight
+                      Weight
                     </td>
-                    <td className="px-4 py-2.5 text-carbon-900 font-semibold">
+                    <td className="px-4 py-2.5 text-carbon-900 font-semibold tabular-nums">
                       {part.weightKg} kg
                     </td>
                   </tr>
                   <tr className="bg-carbon-50 border-t border-carbon-200">
                     <td className="px-4 py-2.5 font-medium text-carbon-600 border-r border-carbon-200">
-                      Verified Supplier
+                      Authorized Depot
                     </td>
                     <td className="px-4 py-2.5 text-carbon-900 font-semibold flex items-center gap-1.5">
-                      <Building className="w-3 h-3 text-carbon-500" />
+                      <Building className="w-3.5 h-3.5 text-carbon-500" />
                       {part.supplierName}
                     </td>
                   </tr>
@@ -206,28 +243,27 @@ export const PartDetailModal: React.FC = () => {
             </div>
           </div>
 
-          {/* Compatible Vehicles List */}
           <div>
-            <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-carbon-500 mb-2">
-              Certified Vehicle Application Guide
+            <h4 className="text-xs font-bold uppercase tracking-wider text-carbon-500 mb-2">
+              Fits These Vehicles
             </h4>
             <div className="border border-carbon-200 rounded-xl overflow-hidden text-xs">
               <table className="w-full text-left">
-                <thead className="bg-carbon-100 font-sans text-carbon-600 border-b border-carbon-200">
+                <thead className="bg-carbon-100 text-carbon-600 border-b border-carbon-200">
                   <tr>
                     <th className="px-3.5 py-2">Make</th>
                     <th className="px-3.5 py-2">Model</th>
-                    <th className="px-3.5 py-2">Model Years</th>
-                    <th className="px-3.5 py-2">Engine / Trims</th>
+                    <th className="px-3.5 py-2">Years</th>
+                    <th className="px-3.5 py-2">Engine / Trim</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-carbon-200 font-sans text-[11px]">
+                <tbody className="divide-y divide-carbon-200 text-xs">
                   {part.compatibleVehicles.map((cv, i) => (
                     <tr key={i} className="hover:bg-carbon-50">
                       <td className="px-3.5 py-2 font-bold text-carbon-900">{cv.make}</td>
                       <td className="px-3.5 py-2 text-carbon-700">{cv.model}</td>
-                      <td className="px-3.5 py-2 text-carbon-600">{cv.years}</td>
-                      <td className="px-3.5 py-2 text-carbon-500">{cv.engine || 'All Applicable Engines'}</td>
+                      <td className="px-3.5 py-2 text-carbon-600 tabular-nums">{cv.years}</td>
+                      <td className="px-3.5 py-2 text-carbon-500">{cv.engine || 'All Engines'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -236,32 +272,34 @@ export const PartDetailModal: React.FC = () => {
           </div>
         </div>
 
-        {/* Footer actions */}
+        {/* Footer */}
         <div className="bg-carbon-100 px-6 py-4 border-t border-carbon-200 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-sans text-carbon-600">
+          <div className="flex items-center gap-2 text-xs text-carbon-600 font-medium">
             <Truck className="w-4 h-4 text-brand-600" />
-            <span>Fast Worldwide Courier Delivery</span>
+            <span>Tracked {marketRegion === 'UK' ? 'UK & International' : 'US & International'} Delivery</span>
           </div>
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => setSelectedPartForModal(null)}
-              className="px-4 py-2 rounded-lg text-xs font-medium text-carbon-700 hover:bg-carbon-200 transition-colors"
+              className="px-4 py-2 rounded-lg text-xs font-semibold text-carbon-700 hover:bg-carbon-200 transition-colors"
             >
               Close
             </button>
             <button
+              type="button"
               onClick={() => {
                 addToCart(part, 1);
                 setSelectedPartForModal(null);
               }}
               disabled={part.stock <= 0}
-              className={`px-5 py-2 rounded-lg text-xs font-bold text-white transition-colors shadow-subtle ${
+              className={`px-5 py-2 rounded-lg text-xs font-bold text-white transition-colors shadow-subtle tabular-nums ${
                 part.stock > 0
                   ? 'bg-brand-600 hover:bg-brand-500 active:scale-95'
                   : 'bg-carbon-400 cursor-not-allowed'
               }`}
             >
-              Add to Cart (${part.price.toFixed(2)})
+              Add to {marketRegion === 'UK' ? 'Basket' : 'Cart'} ({formatMoney(part.price, marketRegion)})
             </button>
           </div>
         </div>

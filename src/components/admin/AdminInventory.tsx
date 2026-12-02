@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import type { SparePart, PartCategory, PartCondition } from '../../types';
+import { formatMoney } from '../../utils/formatters';
 import {
   Package,
   Plus,
@@ -12,29 +13,37 @@ import {
   X
 } from 'lucide-react';
 
+const STUDIO_PRESETS = [
+  { label: 'Brake Pads', url: '/parts/brake-pads.jpg' },
+  { label: 'Brake Rotor', url: '/parts/brake-rotor.jpg' },
+  { label: 'Coils & Plugs', url: '/parts/ignition-coils.jpg' },
+  { label: 'Shock Strut', url: '/parts/shock-absorber.jpg' },
+  { label: 'Filters', url: '/parts/filter-kit.jpg' },
+  { label: 'Engine / Pump', url: '/parts/engine-parts.jpg' }
+];
+
 export const AdminInventory: React.FC = () => {
-  const { parts, brands, addPart, updatePart, deletePart, updateStock } = useApp();
+  const { parts, brands, addPart, updatePart, deletePart, updateStock, marketRegion } = useApp();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedMake, setSelectedMake] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingPart, setEditingPart] = useState<SparePart | null>(null);
 
-  // Form State
   const [formData, setFormData] = useState({
     title: '',
     brandId: 'toyota',
-    partManufacturer: 'OEM Genuine',
+    partManufacturer: 'Bosch',
     oemNumber: '',
     sku: '',
     category: 'Brakes & Rotors' as PartCategory,
     condition: 'Genuine OEM' as PartCondition,
-    price: 99.00,
-    originalPrice: 120.00,
+    price: 89.0,
+    originalPrice: 110.0,
     stock: 20,
-    image: 'https://images.unsplash.com/photo-1600705722908-bab1e61c0b4d?auto=format&fit=crop&w=600&h=450&q=80',
-    shortDescription: 'High precision engineered replacement part matching OEM specifications.',
-    supplierName: 'Direct OEM Depots'
+    image: '/parts/brake-pads.jpg',
+    shortDescription: 'Direct-fit factory replacement part built to OEM standards.',
+    supplierName: 'Direct OEM Depot'
   });
 
   const openAddModal = () => {
@@ -42,17 +51,17 @@ export const AdminInventory: React.FC = () => {
     setFormData({
       title: '',
       brandId: brands[0]?.id || 'toyota',
-      partManufacturer: 'OEM Genuine',
+      partManufacturer: 'Bosch',
       oemNumber: '',
       sku: `SKU-${Date.now().toString().slice(-6)}`,
       category: 'Brakes & Rotors',
       condition: 'Genuine OEM',
-      price: 99.00,
-      originalPrice: 120.00,
+      price: 89.0,
+      originalPrice: 110.0,
       stock: 20,
-      image: 'https://images.unsplash.com/photo-1600705722908-bab1e61c0b4d?auto=format&fit=crop&w=600&h=450&q=80',
-      shortDescription: 'High precision engineered replacement part matching OEM specifications.',
-      supplierName: 'Direct OEM Depots'
+      image: '/parts/brake-pads.jpg',
+      shortDescription: 'Direct-fit factory replacement part built to OEM standards.',
+      supplierName: 'Direct OEM Depot'
     });
     setIsModalOpen(true);
   };
@@ -116,13 +125,13 @@ export const AdminInventory: React.FC = () => {
         reviewCount: 1,
         image: formData.image,
         shortDescription: formData.shortDescription,
-        features: ['Factory calibrated tolerances', 'Direct drop-in fitment', 'Certified quality inspection'],
+        features: ['Factory-calibrated fitment', 'Direct bolt-on replacement', '2-year warranty'],
         specifications: {
-          'Origin': 'Certified Depots',
-          'Standard': 'ISO 9001 Compliance'
+          'Origin': 'Authorized Depot',
+          'Standard': 'ISO 9001 Certified'
         },
         compatibleVehicles: [
-          { make: brandName, model: brandObj?.models[0] || 'All Models', years: '2018 - 2024' }
+          { make: brandName, model: brandObj?.models[0] || 'All Models', years: '2018 - 2025' }
         ],
         weightKg: 2.0,
         warrantyMonths: 24,
@@ -134,7 +143,6 @@ export const AdminInventory: React.FC = () => {
     setIsModalOpen(false);
   };
 
-  // Filtered Parts
   const filteredParts = parts.filter(p => {
     if (selectedMake && p.brandId.toLowerCase() !== selectedMake.toLowerCase()) return false;
     if (searchQuery) {
@@ -151,23 +159,24 @@ export const AdminInventory: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Top action & filter bar */}
+      {/* Header */}
       <div className="bg-white p-5 rounded-xl border border-carbon-200 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-carbon-900 flex items-center gap-2">
             <Package className="w-5 h-5 text-brand-600" />
-            Spare Parts Inventory & Catalog Manager
+            <span>Spare Parts Catalog & Stock Manager</span>
           </h2>
-          <p className="text-xs text-carbon-500 font-sans mt-0.5">
-            Manage spare part listings, OEM interchange numbers, stock levels, and prices
+          <p className="text-xs text-carbon-500 mt-0.5">
+            Add new spare parts, edit OEM part numbers, update prices, and manage warehouse stock
           </p>
         </div>
         <button
+          type="button"
           onClick={openAddModal}
-          className="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-bold text-xs font-sans flex items-center gap-1.5 transition-colors shadow-subtle shrink-0"
+          className="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-subtle shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>Add New Spare Part</span>
+          <span>Add Spare Part</span>
         </button>
       </div>
 
@@ -176,10 +185,10 @@ export const AdminInventory: React.FC = () => {
         <div className="relative flex-1 w-full">
           <input
             type="text"
-            placeholder="Search by Title, OEM #, SKU, or Company..."
+            placeholder="Search by part name, OEM #, SKU, or car brand..."
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="w-full text-xs font-sans pl-9 pr-4 py-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none bg-white"
+            className="w-full text-xs pl-9 pr-4 py-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none bg-white"
           />
           <Search className="w-4 h-4 text-carbon-400 absolute left-3 top-3 pointer-events-none" />
         </div>
@@ -187,9 +196,9 @@ export const AdminInventory: React.FC = () => {
         <select
           value={selectedMake}
           onChange={e => setSelectedMake(e.target.value)}
-          className="w-full sm:w-56 text-xs font-sans p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none bg-white"
+          className="w-full sm:w-56 text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none bg-white"
         >
-          <option value="">All Companies ({parts.length})</option>
+          <option value="">All Brands ({parts.length})</option>
           {brands.map(b => (
             <option key={b.id} value={b.id}>
               {b.name}
@@ -200,107 +209,106 @@ export const AdminInventory: React.FC = () => {
 
       {/* Parts Table */}
       <div className="bg-white rounded-xl border border-carbon-200 shadow-card overflow-hidden">
-        <div className="overflow-x-auto font-sans text-xs">
+        <div className="overflow-x-auto text-xs">
           <table className="w-full text-left">
             <thead className="bg-carbon-50 text-carbon-600 border-b border-carbon-200">
               <tr>
-                <th className="px-4 py-3">Spare Part</th>
-                <th className="px-4 py-3">OEM / SKU</th>
-                <th className="px-4 py-3">Automobile Make</th>
-                <th className="px-4 py-3">Category</th>
-                <th className="px-4 py-3">Price</th>
-                <th className="px-4 py-3">In Stock</th>
-                <th className="px-4 py-3 text-right">Actions</th>
+                <th className="px-4 py-3 font-semibold">Part</th>
+                <th className="px-4 py-3 font-semibold">OEM / SKU</th>
+                <th className="px-4 py-3 font-semibold">Car Brand</th>
+                <th className="px-4 py-3 font-semibold">Category</th>
+                <th className="px-4 py-3 font-semibold">Price</th>
+                <th className="px-4 py-3 font-semibold">Stock</th>
+                <th className="px-4 py-3 text-right font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-carbon-100 text-carbon-800">
               {filteredParts.map(part => (
                 <tr key={part.id} className="hover:bg-carbon-50/70 transition-colors">
-                  {/* Thumbnail & Title */}
-                  <td className="px-4 py-3 font-sans">
+                  <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <img
                         src={part.image}
                         alt={part.title}
-                        className="w-10 h-10 rounded-lg object-cover border border-carbon-200 shrink-0"
+                        className="w-10 h-10 rounded-lg object-cover border border-carbon-200 bg-[#F4F6F8] shrink-0"
                       />
                       <div>
                         <div className="font-bold text-xs text-carbon-900 leading-snug line-clamp-1 max-w-xs">
                           {part.title}
                         </div>
-                        <div className="text-[11px] text-carbon-400 font-sans">
-                          Mfr: {part.partManufacturer} &bull; {part.condition}
+                        <div className="text-[11px] text-carbon-400">
+                          {part.partManufacturer} &middot; {part.condition}
                         </div>
                       </div>
                     </div>
                   </td>
 
-                  {/* OEM / SKU */}
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3 tabular-nums">
                     <div className="font-bold text-carbon-900">{part.oemNumber}</div>
                     <div className="text-[10px] text-carbon-400">{part.sku}</div>
                   </td>
 
-                  {/* Make */}
-                  <td className="px-4 py-3 font-sans">
+                  <td className="px-4 py-3">
                     <span className="px-2 py-0.5 rounded bg-carbon-100 text-carbon-800 border border-carbon-200 font-semibold text-[11px]">
                       {part.brandName}
                     </span>
                   </td>
 
-                  {/* Category */}
                   <td className="px-4 py-3 text-carbon-600 text-[11px]">
                     {part.category}
                   </td>
 
-                  {/* Price */}
-                  <td className="px-4 py-3 font-bold text-carbon-900">
-                    ${part.price.toFixed(2)}
+                  <td className="px-4 py-3 font-bold text-carbon-900 tabular-nums">
+                    {formatMoney(part.price, marketRegion)}
                   </td>
 
-                  {/* Stock adjuster */}
                   <td className="px-4 py-3">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 tabular-nums">
                       <button
+                        type="button"
                         onClick={() => updateStock(part.id, -1)}
                         className="text-carbon-400 hover:text-carbon-700 p-0.5"
-                        title="Reduce 1"
+                        title="Decrease stock"
                       >
                         <MinusCircle className="w-3.5 h-3.5" />
                       </button>
-                      <span className={`font-bold px-1.5 py-0.5 rounded ${
-                        part.stock <= 5 ? 'bg-amber-100 text-amber-900' : 'text-carbon-900'
-                      }`}>
+                      <span
+                        className={`font-bold px-1.5 py-0.5 rounded ${
+                          part.stock <= 5 ? 'bg-amber-100 text-amber-900' : 'text-carbon-900'
+                        }`}
+                      >
                         {part.stock}
                       </span>
                       <button
+                        type="button"
                         onClick={() => updateStock(part.id, 1)}
                         className="text-carbon-400 hover:text-carbon-700 p-0.5"
-                        title="Add 1"
+                        title="Increase stock"
                       >
                         <PlusCircle className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </td>
 
-                  {/* Actions */}
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-2">
                       <button
+                        type="button"
                         onClick={() => openEditModal(part)}
-                        title="Edit Spare Part"
+                        title="Edit Part"
                         className="p-1.5 text-carbon-500 hover:text-brand-600 hover:bg-carbon-100 rounded transition-colors"
                       >
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
+                        type="button"
                         onClick={() => {
-                          if (confirm(`Delete part ${part.title}?`)) {
+                          if (confirm(`Delete ${part.title}?`)) {
                             deletePart(part.id);
                           }
                         }}
-                        title="Delete Spare Part"
-                        className="p-1.5 text-carbon-500 hover:text-ruby-600 hover:bg-carbon-100 rounded transition-colors"
+                        title="Delete Part"
+                        className="p-1.5 text-carbon-500 hover:text-rose-600 hover:bg-carbon-100 rounded transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -315,13 +323,17 @@ export const AdminInventory: React.FC = () => {
 
       {/* Add / Edit Part Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-carbon-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full border border-carbon-300 shadow-modal overflow-hidden text-carbon-900 animate-in zoom-in-95 max-h-[90vh] flex flex-col justify-between">
+        <div
+          data-lenis-prevent
+          className="fixed inset-0 z-50 bg-carbon-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="bg-white rounded-2xl max-w-2xl w-full border border-carbon-300 shadow-modal overflow-hidden text-carbon-900 max-h-[90vh] flex flex-col justify-between">
             <div className="bg-carbon-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
               <h3 className="font-bold text-sm">
-                {editingPart ? `Edit Spare Part: ${editingPart.title}` : 'Add New Spare Part to Hub'}
+                {editingPart ? `Edit Part: ${editingPart.title}` : 'Add New Spare Part'}
               </h3>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
                 className="p-1 text-carbon-400 hover:text-white"
               >
@@ -332,13 +344,13 @@ export const AdminInventory: React.FC = () => {
             <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Spare Part Title *
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Part Name *
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Brembo Front Brake Rotor Set, Denso Alternator"
+                    placeholder="e.g. Front Ceramic Brake Pads, Oil Filter Kit"
                     value={formData.title}
                     onChange={e => setFormData({ ...formData, title: e.target.value })}
                     className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
@@ -346,8 +358,8 @@ export const AdminInventory: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Automobile Make Company *
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Car Brand *
                   </label>
                   <select
                     value={formData.brandId}
@@ -363,8 +375,8 @@ export const AdminInventory: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Component Category *
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Category *
                   </label>
                   <select
                     value={formData.category}
@@ -372,18 +384,18 @@ export const AdminInventory: React.FC = () => {
                     className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none bg-white"
                   >
                     <option value="Brakes & Rotors">Brakes & Rotors</option>
-                    <option value="Engine & Drivetrain">Engine & Drivetrain</option>
+                    <option value="Engine Parts">Engine Parts</option>
                     <option value="Suspension & Steering">Suspension & Steering</option>
-                    <option value="Ignition & Electrical">Ignition & Electrical</option>
-                    <option value="Cooling & AC">Cooling & AC</option>
-                    <option value="Filters & Maintenance">Filters & Maintenance</option>
+                    <option value="Electrical & Ignition">Electrical & Ignition</option>
+                    <option value="Cooling & Heating">Cooling & Heating</option>
+                    <option value="Filters & Service">Filters & Service</option>
                     <option value="Transmission">Transmission</option>
-                    <option value="Body, Lights & Mirrors">Body, Lights & Mirrors</option>
+                    <option value="Body & Lighting">Body & Lighting</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
                     OEM Part Number *
                   </label>
                   <input
@@ -392,29 +404,29 @@ export const AdminInventory: React.FC = () => {
                     placeholder="e.g. 04465-33470"
                     value={formData.oemNumber}
                     onChange={e => setFormData({ ...formData, oemNumber: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-sans"
+                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Internal SKU
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    SKU
                   </label>
                   <input
                     type="text"
                     value={formData.sku}
                     onChange={e => setFormData({ ...formData, sku: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-sans"
+                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Part Manufacturer / Brand
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Parts Maker
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Brembo, Bosch, Akebono, Denso"
+                    placeholder="e.g. Brembo, Bosch, Denso"
                     value={formData.partManufacturer}
                     onChange={e => setFormData({ ...formData, partManufacturer: e.target.value })}
                     className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
@@ -422,8 +434,8 @@ export const AdminInventory: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Condition Standard
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Part Grade
                   </label>
                   <select
                     value={formData.condition}
@@ -431,15 +443,15 @@ export const AdminInventory: React.FC = () => {
                     className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none bg-white"
                   >
                     <option value="Genuine OEM">Genuine OEM</option>
-                    <option value="OEM Tier-1 Certified">OEM Tier-1 Certified</option>
-                    <option value="High-Performance">High-Performance</option>
+                    <option value="OE Replacement">OE Replacement</option>
+                    <option value="Performance">Performance</option>
                     <option value="Remanufactured">Remanufactured</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Selling Price ($) *
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Base Price ($ USD) *
                   </label>
                   <input
                     type="number"
@@ -447,29 +459,45 @@ export const AdminInventory: React.FC = () => {
                     required
                     value={formData.price}
                     onChange={e => setFormData({ ...formData, price: parseFloat(e.target.value) || 0 })}
-                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-sans"
+                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none tabular-nums"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Initial Stock Count *
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Stock Count *
                   </label>
                   <input
                     type="number"
                     required
                     value={formData.stock}
-                    onChange={e => setFormData({ ...formData, stock: parseInt(e.target.value) || 0 })}
-                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none font-sans"
+                    onChange={e => setFormData({ ...formData, stock: parseInt(e.target.value, 10) || 0 })}
+                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none tabular-nums"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Image URL
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1.5">
+                    Studio Product Photo
                   </label>
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {STUDIO_PRESETS.map(p => (
+                      <button
+                        type="button"
+                        key={p.url}
+                        onClick={() => setFormData({ ...formData, image: p.url })}
+                        className={`px-2.5 py-1 rounded text-[11px] font-semibold border transition-colors ${
+                          formData.image === p.url
+                            ? 'bg-carbon-900 text-white border-carbon-900'
+                            : 'bg-carbon-50 text-carbon-700 border-carbon-200 hover:border-carbon-400'
+                        }`}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
                   <input
-                    type="url"
+                    type="text"
                     value={formData.image}
                     onChange={e => setFormData({ ...formData, image: e.target.value })}
                     className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
@@ -477,8 +505,8 @@ export const AdminInventory: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Technical Overview
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Short Description
                   </label>
                   <textarea
                     rows={2}
@@ -493,7 +521,7 @@ export const AdminInventory: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-medium text-carbon-700 hover:bg-carbon-100 rounded-lg"
+                  className="px-4 py-2 text-xs font-semibold text-carbon-700 hover:bg-carbon-100 rounded-lg"
                 >
                   Cancel
                 </button>

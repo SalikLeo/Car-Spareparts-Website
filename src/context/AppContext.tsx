@@ -7,7 +7,8 @@ import type {
   CommissionSettings,
   GarageVehicle,
   FilterState,
-  CartItem
+  CartItem,
+  MarketRegion
 } from '../types';
 import {
   INITIAL_BRANDS,
@@ -15,8 +16,13 @@ import {
   INITIAL_ORDERS,
   INITIAL_COMMISSION_SETTINGS
 } from '../data/initialData';
+import { getFreeShippingThresholdUsd, getStandardShippingUsd } from '../utils/formatters';
 
 interface AppContextType {
+  // Region / Market (US or UK)
+  marketRegion: MarketRegion;
+  setMarketRegion: (region: MarketRegion) => void;
+
   // Navigation & View
   viewMode: 'store' | 'admin';
   setViewMode: (mode: 'store' | 'admin') => void;
@@ -70,17 +76,32 @@ interface AppContextType {
   cartTotal: number;
   cartCount: number;
 
-  // Checkout Modal
+  // Wishlist (Saved Parts)
+  wishlistIds: string[];
+  toggleWishlist: (partId: string) => void;
+  isWishlistOpen: boolean;
+  setIsWishlistOpen: (open: boolean) => void;
+
+  // Compare Parts (up to 3)
+  compareIds: string[];
+  toggleCompare: (partId: string) => void;
+  clearCompare: () => void;
+  isCompareOpen: boolean;
+  setIsCompareOpen: (open: boolean) => void;
+
+  // Modals
   isCheckoutOpen: boolean;
   setIsCheckoutOpen: (open: boolean) => void;
-
-  // Part Detail Modal
+  isTrackOrderOpen: boolean;
+  setIsTrackOrderOpen: (open: boolean) => void;
   selectedPartForModal: SparePart | null;
   setSelectedPartForModal: (part: SparePart | null) => void;
 
-  // Garage Vehicle Selection
+  // Garage Vehicle Selection (with Multi-Car Saved Garage)
   garageVehicle: GarageVehicle | null;
   setGarageVehicle: (vehicle: GarageVehicle | null) => void;
+  savedVehicles: GarageVehicle[];
+  removeSavedVehicle: (id: string) => void;
   checkPartCompatibility: (part: SparePart, vehicle: GarageVehicle | null) => {
     fits: boolean;
     reason: string;
@@ -91,75 +112,102 @@ interface AppContextType {
   setFilterState: React.Dispatch<React.SetStateAction<FilterState>>;
   resetFilters: () => void;
 
-  // Quick Action
+  // Quick Actions
   selectBrandQuickFilter: (brandSlug: string) => void;
   selectCategoryQuickFilter: (categoryName: string) => void;
+}
+
+function getInitialRoute(): {
+  mode: 'store' | 'admin';
+  tab: 'overview' | 'brands' | 'inventory' | 'orders' | 'commission';
+} {
+  if (typeof window === 'undefined') return { mode: 'store', tab: 'overview' };
+  const path = window.location.pathname.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
+  const search = window.location.search.toLowerCase();
+
+  const isAdmin = path.includes('/admin') || hash.includes('admin') || search.includes('admin');
+  if (!isAdmin) return { mode: 'store', tab: 'overview' };
+
+  let tab: 'overview' | 'brands' | 'inventory' | 'orders' | 'commission' = 'overview';
+  if (path.includes('/brands') || hash.includes('brand') || search.includes('brand')) tab = 'brands';
+  else if (path.includes('/inventory') || hash.includes('inventory') || search.includes('inventory')) tab = 'inventory';
+  else if (path.includes('/orders') || hash.includes('order') || search.includes('order')) tab = 'orders';
+  else if (path.includes('/commission') || hash.includes('commission') || search.includes('commission') || path.includes('/settings')) tab = 'commission';
+
+  if ((search.includes('admin') || hash.includes('admin')) && window.history.replaceState) {
+    const cleanUrl = tab === 'overview' ? '/admin' : `/admin/${tab}`;
+    window.history.replaceState({ mode: 'admin', tab }, '', cleanUrl);
+  }
+
+  return { mode: 'admin', tab };
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Initialize from LocalStorage or fallbacks
+  const [marketRegion, setMarketRegion] = useState<MarketRegion>(() => {
+    const saved = localStorage.getItem('apex_region_v3');
+    return saved === 'UK' ? 'UK' : 'US';
+  });
+
   const [brands, setBrands] = useState<CarBrand[]>(() => {
-    const saved = localStorage.getItem('apex_brands');
+    const saved = localStorage.getItem('apex_brands_v3');
     return saved ? JSON.parse(saved) : INITIAL_BRANDS;
   });
 
   const [parts, setParts] = useState<SparePart[]>(() => {
-    const saved = localStorage.getItem('apex_parts_v2');
+    const saved = localStorage.getItem('apex_parts_v3');
     return saved ? JSON.parse(saved) : INITIAL_PARTS;
   });
 
   const [orders, setOrders] = useState<Order[]>(() => {
-    const saved = localStorage.getItem('apex_orders');
+    const saved = localStorage.getItem('apex_orders_v3');
     return saved ? JSON.parse(saved) : INITIAL_ORDERS;
   });
 
   const [commissionSettings, setCommissionSettings] = useState<CommissionSettings>(() => {
-    const saved = localStorage.getItem('apex_commission_settings');
+    const saved = localStorage.getItem('apex_commission_v3');
     return saved ? JSON.parse(saved) : INITIAL_COMMISSION_SETTINGS;
   });
 
   const [cart, setCart] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem('apex_cart');
+    const saved = localStorage.getItem('apex_cart_v3');
     return saved ? JSON.parse(saved) : [];
   });
 
+  const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
+    const saved = localStorage.getItem('apex_wishlist_v3');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+
   const [garageVehicle, setGarageVehicleState] = useState<GarageVehicle | null>(() => {
-    const saved = localStorage.getItem('apex_garage_vehicle');
+    const saved = localStorage.getItem('apex_garage_v3');
     return saved ? JSON.parse(saved) : null;
   });
 
-  // Initialize route from current URL path (/admin, /admin/brands, etc.)
-  const initialRoute = React.useMemo(() => {
-    if (typeof window === 'undefined') return { mode: 'store' as const, tab: 'overview' as const };
-    const path = window.location.pathname.toLowerCase();
-    const hash = window.location.hash.toLowerCase();
-    const search = window.location.search.toLowerCase();
-
-    const isAdmin = path.includes('/admin') || hash.includes('admin') || search.includes('admin');
-    if (!isAdmin) return { mode: 'store' as const, tab: 'overview' as const };
-
-    let tab: 'overview' | 'brands' | 'inventory' | 'orders' | 'commission' = 'overview';
-    if (path.includes('/brands') || hash.includes('brand') || search.includes('brand')) tab = 'brands';
-    else if (path.includes('/inventory') || hash.includes('inventory') || search.includes('inventory')) tab = 'inventory';
-    else if (path.includes('/orders') || hash.includes('order') || search.includes('order')) tab = 'orders';
-    else if (path.includes('/commission') || hash.includes('commission') || search.includes('commission') || path.includes('/settings')) tab = 'commission';
-
-    // If loaded via ?admin=true or hash, clean up address bar to /admin seamlessly
-    if ((search.includes('admin') || hash.includes('admin')) && window.history.replaceState) {
-      const cleanUrl = tab === 'overview' ? '/admin' : `/admin/${tab}`;
-      window.history.replaceState({ mode: 'admin', tab }, '', cleanUrl);
-    }
-
-    return { mode: 'admin' as const, tab };
-  }, []);
+  const [savedVehicles, setSavedVehicles] = useState<GarageVehicle[]>(() => {
+    const saved = localStorage.getItem('apex_saved_vehicles_v3');
+    return saved
+      ? JSON.parse(saved)
+      : [
+          { id: 'veh-1', year: 2021, make: 'Toyota', model: 'Camry', engine: '2.5L Hybrid' },
+          { id: 'veh-2', year: 2020, make: 'BMW', model: '3 Series', engine: '330i / M340i' }
+        ];
+  });
 
   // UI state
-  const [viewMode, setViewModeState] = useState<'store' | 'admin'>(initialRoute.mode);
-  const [adminTab, setAdminTabState] = useState<'overview' | 'brands' | 'inventory' | 'orders' | 'commission'>(initialRoute.tab);
+  const [viewMode, setViewModeState] = useState<'store' | 'admin'>(() => getInitialRoute().mode);
+  const [adminTab, setAdminTabState] = useState<'overview' | 'brands' | 'inventory' | 'orders' | 'commission'>(
+    () => getInitialRoute().tab
+  );
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
+  const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isTrackOrderOpen, setIsTrackOrderOpen] = useState(false);
   const [selectedPartForModal, setSelectedPartForModal] = useState<SparePart | null>(null);
 
   // Synchronize URL with viewMode & adminTab
@@ -170,6 +218,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (window.location.pathname !== targetUrl) {
         window.history.pushState({ mode, tab: adminTab }, '', targetUrl);
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -183,7 +232,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  // Listen to popstate (browser back/forward button)
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname.toLowerCase();
@@ -223,42 +271,77 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Sync to localStorage
   useEffect(() => {
-    localStorage.setItem('apex_brands', JSON.stringify(brands));
+    localStorage.setItem('apex_region_v3', marketRegion);
+  }, [marketRegion]);
+
+  useEffect(() => {
+    localStorage.setItem('apex_brands_v3', JSON.stringify(brands));
   }, [brands]);
 
   useEffect(() => {
-    localStorage.setItem('apex_parts_v2', JSON.stringify(parts));
+    localStorage.setItem('apex_parts_v3', JSON.stringify(parts));
   }, [parts]);
 
   useEffect(() => {
-    localStorage.setItem('apex_orders', JSON.stringify(orders));
+    localStorage.setItem('apex_orders_v3', JSON.stringify(orders));
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem('apex_commission_settings', JSON.stringify(commissionSettings));
+    localStorage.setItem('apex_commission_v3', JSON.stringify(commissionSettings));
   }, [commissionSettings]);
 
   useEffect(() => {
-    localStorage.setItem('apex_cart', JSON.stringify(cart));
+    localStorage.setItem('apex_cart_v3', JSON.stringify(cart));
   }, [cart]);
 
   useEffect(() => {
+    localStorage.setItem('apex_wishlist_v3', JSON.stringify(wishlistIds));
+  }, [wishlistIds]);
+
+  useEffect(() => {
+    localStorage.setItem('apex_saved_vehicles_v3', JSON.stringify(savedVehicles));
+  }, [savedVehicles]);
+
+  useEffect(() => {
     if (garageVehicle) {
-      localStorage.setItem('apex_garage_vehicle', JSON.stringify(garageVehicle));
+      localStorage.setItem('apex_garage_v3', JSON.stringify(garageVehicle));
     } else {
-      localStorage.removeItem('apex_garage_vehicle');
+      localStorage.removeItem('apex_garage_v3');
     }
   }, [garageVehicle]);
 
   const setGarageVehicle = (vehicle: GarageVehicle | null) => {
     setGarageVehicleState(vehicle);
     if (vehicle) {
-      // automatically match make in filter
+      const normalizedMake = vehicle.make.toLowerCase();
+      const matchedBrand = brands.find(
+        b => b.name.toLowerCase() === normalizedMake || b.slug.toLowerCase() === normalizedMake
+      );
       setFilterState(prev => ({
         ...prev,
-        make: vehicle.make.toLowerCase()
+        make: matchedBrand ? matchedBrand.slug : normalizedMake
+      }));
+      // Also save to multi-car garage if not already present
+      setSavedVehicles(prev => {
+        const exists = prev.some(
+          v =>
+            v.year === vehicle.year &&
+            v.make.toLowerCase() === vehicle.make.toLowerCase() &&
+            v.model.toLowerCase() === vehicle.model.toLowerCase()
+        );
+        if (exists) return prev;
+        return [{ ...vehicle, id: `veh-${Date.now()}` }, ...prev].slice(0, 5);
+      });
+    } else {
+      setFilterState(prev => ({
+        ...prev,
+        make: ''
       }));
     }
+  };
+
+  const removeSavedVehicle = (id: string) => {
+    setSavedVehicles(prev => prev.filter(v => v.id !== id));
   };
 
   // Brands management
@@ -300,16 +383,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const deletePart = (id: string) => {
     setParts(prev => prev.filter(p => p.id !== id));
     removeFromCart(id);
+    setWishlistIds(prev => prev.filter(w => w !== id));
+    setCompareIds(prev => prev.filter(c => c !== id));
   };
 
   const updateStock = (id: string, delta: number) => {
-    setParts(prev => prev.map(p => {
-      if (p.id === id) {
-        const newStock = Math.max(0, p.stock + delta);
-        return { ...p, stock: newStock };
-      }
-      return p;
-    }));
+    setParts(prev =>
+      prev.map(p => {
+        if (p.id === id) {
+          const newStock = Math.max(0, p.stock + delta);
+          return { ...p, stock: newStock };
+        }
+        return p;
+      })
+    );
   };
 
   // Commission calculation helper
@@ -342,7 +429,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (existing) {
         return prev.map(item =>
           item.part.id === part.id
-            ? { ...item, quantity: item.quantity + quantity }
+            ? { ...item, quantity: Math.min(part.stock, item.quantity + quantity) }
             : item
         );
       }
@@ -361,7 +448,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
     setCart(prev =>
-      prev.map(item => (item.part.id === partId ? { ...item, quantity } : item))
+      prev.map(item =>
+        item.part.id === partId
+          ? { ...item, quantity: Math.min(item.part.stock, quantity) }
+          : item
+      )
     );
   };
 
@@ -370,21 +461,41 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const cartTotal = cart.reduce((sum, item) => sum + item.part.price * item.quantity, 0);
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
+  // Wishlist & Compare operations
+  const toggleWishlist = (partId: string) => {
+    setWishlistIds(prev =>
+      prev.includes(partId) ? prev.filter(id => id !== partId) : [...prev, partId]
+    );
+  };
+
+  const toggleCompare = (partId: string) => {
+    setCompareIds(prev => {
+      if (prev.includes(partId)) return prev.filter(id => id !== partId);
+      if (prev.length >= 3) return [...prev.slice(1), partId];
+      return [...prev, partId];
+    });
+  };
+
+  const clearCompare = () => setCompareIds([]);
+
   // Compatibility checker
   const checkPartCompatibility = (part: SparePart, vehicle: GarageVehicle | null): { fits: boolean; reason: string } => {
     if (!vehicle) {
-      return { fits: true, reason: 'Select vehicle to confirm exact fitment' };
+      return { fits: true, reason: 'Select your vehicle to check exact fitment' };
     }
 
     const matchingVehicle = part.compatibleVehicles.find(cv => {
       const makeMatches = cv.make.toLowerCase() === vehicle.make.toLowerCase();
-      const modelMatches = cv.model.toLowerCase() === vehicle.model.toLowerCase();
-      
+      const modelMatches =
+        cv.model.toLowerCase() === vehicle.model.toLowerCase() ||
+        cv.model.toLowerCase().includes(vehicle.model.toLowerCase()) ||
+        vehicle.model.toLowerCase().includes(cv.model.toLowerCase());
+
       let yearMatches = false;
       if (cv.years.includes('-')) {
-        const parts = cv.years.split('-').map(s => parseInt(s.trim()));
-        const startYear = parts[0];
-        const endYear = parts[1] || 2099;
+        const yearParts = cv.years.split('-').map(s => parseInt(s.trim(), 10));
+        const startYear = yearParts[0];
+        const endYear = yearParts[1] || 2099;
         yearMatches = vehicle.year >= startYear && vehicle.year <= endYear;
       } else {
         yearMatches = cv.years.includes(vehicle.year.toString());
@@ -396,12 +507,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (matchingVehicle) {
       return {
         fits: true,
-        reason: `Guaranteed 100% Fit for your ${vehicle.year} ${vehicle.make} ${vehicle.model}`
+        reason: `Guaranteed Fit for ${vehicle.year} ${vehicle.make} ${vehicle.model}`
       };
     } else {
       return {
         fits: false,
-        reason: `Does NOT match your selected ${vehicle.year} ${vehicle.make} ${vehicle.model}`
+        reason: `Does not match ${vehicle.year} ${vehicle.make} ${vehicle.model}`
       };
     }
   };
@@ -415,8 +526,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     paymentMethod: 'Credit Card' | 'Wire Transfer' | 'Cash on Delivery';
   }): Order => {
     const subtotal = cartTotal;
-    const tax = Number((subtotal * 0.0825).toFixed(2));
-    const shipping = subtotal > 150 ? 0 : 15.00;
+    const taxRate = marketRegion === 'UK' ? 0.2 : 0.0825; // UK 20% VAT or US 8.25% sales tax
+    const tax = Number((subtotal * taxRate).toFixed(2));
+    const freeThreshold = getFreeShippingThresholdUsd(marketRegion);
+    const shipping = subtotal >= freeThreshold ? 0 : getStandardShippingUsd(marketRegion);
     const totalAmount = Number((subtotal + tax + shipping).toFixed(2));
 
     const orderItems: OrderItem[] = cart.map(item => {
@@ -450,7 +563,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       customerEmail: orderData.customerEmail,
       customerPhone: orderData.customerPhone,
       shippingAddress: orderData.shippingAddress,
-      carInfo: garageVehicle ? `${garageVehicle.year} ${garageVehicle.make} ${garageVehicle.model}` : 'Generic Vehicle',
+      carInfo: garageVehicle
+        ? `${garageVehicle.year} ${garageVehicle.make} ${garageVehicle.model}`
+        : 'Universal / Multiple Makes',
       items: orderItems,
       subtotal,
       tax,
@@ -464,7 +579,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       createdAt: new Date().toISOString()
     };
 
-    // Deduct stock
     cart.forEach(item => {
       updateStock(item.part.id, -item.quantity);
     });
@@ -499,6 +613,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   return (
     <AppContext.Provider
       value={{
+        marketRegion,
+        setMarketRegion,
         viewMode,
         setViewMode,
         adminTab,
@@ -528,12 +644,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setIsCartOpen,
         cartTotal,
         cartCount,
+        wishlistIds,
+        toggleWishlist,
+        isWishlistOpen,
+        setIsWishlistOpen,
+        compareIds,
+        toggleCompare,
+        clearCompare,
+        isCompareOpen,
+        setIsCompareOpen,
         isCheckoutOpen,
         setIsCheckoutOpen,
+        isTrackOrderOpen,
+        setIsTrackOrderOpen,
         selectedPartForModal,
         setSelectedPartForModal,
         garageVehicle,
         setGarageVehicle,
+        savedVehicles,
+        removeSavedVehicle,
         checkPartCompatibility,
         filterState,
         setFilterState,

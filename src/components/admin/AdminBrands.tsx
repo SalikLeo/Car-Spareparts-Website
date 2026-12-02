@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import type { CarBrand } from '../../types';
+import { BrandMark } from '../BrandMark';
 import {
   Building2,
   Plus,
@@ -16,15 +17,14 @@ export const AdminBrands: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingBrand, setEditingBrand] = useState<CarBrand | null>(null);
 
-  // Form State
   const [formData, setFormData] = useState({
     name: '',
     country: 'Japan',
     founded: 1990,
-    logo: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=120&h=120&q=80',
+    logo: '/parts/brake-pads.jpg',
     models: 'Model A, Model B, Model C',
-    description: 'Renowned automotive manufacturer specializing in precision engineering.',
-    tier: 'Mass Market' as CarBrand['tier']
+    description: 'Genuine OEM and replacement spare parts.',
+    tier: 'Popular' as CarBrand['tier']
   });
 
   const openAddModal = () => {
@@ -33,10 +33,10 @@ export const AdminBrands: React.FC = () => {
       name: '',
       country: 'Japan',
       founded: 1990,
-      logo: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=120&h=120&q=80',
+      logo: '/parts/brake-pads.jpg',
       models: 'Model A, Model B, Model C',
-      description: 'Renowned automotive manufacturer specializing in precision engineering.',
-      tier: 'Mass Market'
+      description: 'Genuine OEM and replacement spare parts.',
+      tier: 'Popular'
     });
     setIsModalOpen(true);
   };
@@ -91,97 +91,87 @@ export const AdminBrands: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header bar */}
+      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-xl border border-carbon-200 shadow-card">
         <div>
           <h2 className="text-lg font-bold text-carbon-900 flex items-center gap-2">
             <Building2 className="w-5 h-5 text-brand-600" />
-            Automobile Companies & Manufacturers Hub
+            <span>Car Brands & Models Manager</span>
           </h2>
-          <p className="text-xs text-carbon-500 font-sans mt-0.5">
-            Add, edit, or toggle active automotive brands (Toyota, Honda, Mercedes, BMW, Audi, etc.)
+          <p className="text-xs text-carbon-500 mt-0.5">
+            Add, edit, or toggle car manufacturers (Toyota, Honda, Mercedes-Benz, BMW, Ford, etc.)
           </p>
         </div>
         <button
+          type="button"
           onClick={openAddModal}
-          className="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-bold text-xs font-sans flex items-center gap-1.5 transition-colors shadow-subtle shrink-0"
+          className="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-subtle shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>Add New Automobile Company</span>
+          <span>Add Car Brand</span>
         </button>
       </div>
 
       {/* Brands Table */}
       <div className="bg-white rounded-xl border border-carbon-200 shadow-card overflow-hidden">
-        <div className="overflow-x-auto font-sans text-xs">
+        <div className="overflow-x-auto text-xs">
           <table className="w-full text-left">
             <thead className="bg-carbon-50 text-carbon-600 border-b border-carbon-200">
               <tr>
-                <th className="px-4 py-3">Company / Logo</th>
-                <th className="px-4 py-3">Country</th>
-                <th className="px-4 py-3">Tier</th>
-                <th className="px-4 py-3">Catalog Parts</th>
-                <th className="px-4 py-3">Supported Models</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Actions</th>
+                <th className="px-4 py-3 font-semibold">Car Brand</th>
+                <th className="px-4 py-3 font-semibold">Origin</th>
+                <th className="px-4 py-3 font-semibold">Segment</th>
+                <th className="px-4 py-3 font-semibold">Listed Parts</th>
+                <th className="px-4 py-3 font-semibold">Supported Models</th>
+                <th className="px-4 py-3 font-semibold">Status</th>
+                <th className="px-4 py-3 text-right font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-carbon-100 text-carbon-800">
               {brands.map(brand => {
                 const brandPartsCount = parts.filter(
-                  p => p.brandId.toLowerCase() === brand.id.toLowerCase()
+                  p =>
+                    p.brandId.toLowerCase() === brand.id.toLowerCase() ||
+                    p.compatibleVehicles.some(cv => cv.make.toLowerCase() === brand.name.toLowerCase())
                 ).length;
 
                 return (
                   <tr key={brand.id} className="hover:bg-carbon-50/70 transition-colors">
-                    {/* Brand Logo & Name */}
-                    <td className="px-4 py-3 font-sans">
+                    <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <img
-                          src={brand.logo}
-                          alt={brand.name}
-                          className="w-8 h-8 rounded-lg object-cover border border-carbon-200"
-                        />
+                        <BrandMark name={brand.name} size="sm" />
                         <div>
                           <div className="font-bold text-sm text-carbon-900 leading-tight">
                             {brand.name}
                           </div>
-                          <div className="text-[11px] text-carbon-400 font-sans">
+                          <div className="text-[11px] text-carbon-400 tabular-nums">
                             Est. {brand.founded}
                           </div>
                         </div>
                       </div>
                     </td>
 
-                    {/* Country */}
                     <td className="px-4 py-3">
-                      <span className="px-2 py-0.5 rounded bg-carbon-100 text-carbon-700 border border-carbon-200 text-[11px]">
+                      <span className="px-2 py-0.5 rounded bg-carbon-100 text-carbon-700 border border-carbon-200 text-[11px] font-medium">
                         {brand.country}
                       </span>
                     </td>
 
-                    {/* Tier */}
-                    <td className="px-4 py-3">
-                      <span className="text-carbon-600 text-[11px]">
-                        {brand.tier}
-                      </span>
+                    <td className="px-4 py-3 text-carbon-600 text-[11px] font-medium">
+                      {brand.tier}
                     </td>
 
-                    {/* Parts count */}
-                    <td className="px-4 py-3">
-                      <span className="font-bold text-carbon-900">
-                        {brandPartsCount} parts
-                      </span>
+                    <td className="px-4 py-3 font-bold text-carbon-900 tabular-nums">
+                      {brandPartsCount} parts
                     </td>
 
-                    {/* Models */}
-                    <td className="px-4 py-3 max-w-[200px] truncate text-carbon-500 font-sans text-xs">
+                    <td className="px-4 py-3 max-w-[220px] truncate text-carbon-500 text-xs">
                       {brand.models.join(', ')}
                     </td>
 
-                    {/* Active toggle */}
                     <td className="px-4 py-3">
                       <button
+                        type="button"
                         onClick={() => toggleBrandActive(brand.id)}
                         className={`px-2.5 py-1 rounded text-[11px] font-semibold border flex items-center gap-1.5 transition-colors ${
                           brand.active
@@ -190,28 +180,29 @@ export const AdminBrands: React.FC = () => {
                         }`}
                       >
                         <Power className="w-3 h-3" />
-                        <span>{brand.active ? 'Active' : 'Inactive'}</span>
+                        <span>{brand.active ? 'Active' : 'Hidden'}</span>
                       </button>
                     </td>
 
-                    {/* Actions */}
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <button
+                          type="button"
                           onClick={() => openEditModal(brand)}
-                          title="Edit Company Details"
+                          title="Edit Brand"
                           className="p-1.5 text-carbon-500 hover:text-brand-600 hover:bg-carbon-100 rounded transition-colors"
                         >
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
+                          type="button"
                           onClick={() => {
-                            if (confirm(`Are you sure you want to delete ${brand.name}?`)) {
+                            if (confirm(`Delete ${brand.name} from the directory?`)) {
                               deleteBrand(brand.id);
                             }
                           }}
-                          title="Delete Company"
-                          className="p-1.5 text-carbon-500 hover:text-ruby-600 hover:bg-carbon-100 rounded transition-colors"
+                          title="Delete Brand"
+                          className="p-1.5 text-carbon-500 hover:text-rose-600 hover:bg-carbon-100 rounded transition-colors"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -225,15 +216,19 @@ export const AdminBrands: React.FC = () => {
         </div>
       </div>
 
-      {/* Add / Edit Company Modal */}
+      {/* Add / Edit Brand Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-carbon-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-xl w-full border border-carbon-300 shadow-modal overflow-hidden text-carbon-900 animate-in zoom-in-95">
+        <div
+          data-lenis-prevent
+          className="fixed inset-0 z-50 bg-carbon-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="bg-white rounded-2xl max-w-xl w-full border border-carbon-300 shadow-modal overflow-hidden text-carbon-900">
             <div className="bg-carbon-900 text-white px-6 py-4 flex items-center justify-between">
               <h3 className="font-bold text-sm">
-                {editingBrand ? `Edit Company: ${editingBrand.name}` : 'Add New Automobile Company'}
+                {editingBrand ? `Edit Brand: ${editingBrand.name}` : 'Add New Car Brand'}
               </h3>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
                 className="p-1 text-carbon-400 hover:text-white"
               >
@@ -244,13 +239,13 @@ export const AdminBrands: React.FC = () => {
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Company / Make Name *
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Brand Name *
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Mazda, Volvo, Chevrolet"
+                    placeholder="e.g. Mazda, Volvo, Jaguar"
                     value={formData.name}
                     onChange={e => setFormData({ ...formData, name: e.target.value })}
                     className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
@@ -258,13 +253,13 @@ export const AdminBrands: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Country of Origin *
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Country *
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Japan, Germany, USA"
+                    placeholder="e.g. Japan, Germany, UK, USA"
                     value={formData.country}
                     onChange={e => setFormData({ ...formData, country: e.target.value })}
                     className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
@@ -272,40 +267,40 @@ export const AdminBrands: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
                     Founded Year
                   </label>
                   <input
                     type="number"
                     value={formData.founded}
-                    onChange={e => setFormData({ ...formData, founded: parseInt(e.target.value) || 1900 })}
+                    onChange={e => setFormData({ ...formData, founded: parseInt(e.target.value, 10) || 1900 })}
                     className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Market Tier
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Segment
                   </label>
                   <select
                     value={formData.tier}
                     onChange={e => setFormData({ ...formData, tier: e.target.value as any })}
                     className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none bg-white"
                   >
-                    <option value="Mass Market">Mass Market</option>
-                    <option value="Premium / Luxury">Premium / Luxury</option>
-                    <option value="Performance & Sports">Performance & Sports</option>
+                    <option value="Popular">Popular</option>
+                    <option value="Luxury">Luxury</option>
+                    <option value="Performance">Performance</option>
                   </select>
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
                     Supported Models (Comma-separated) *
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. CX-5, CX-30, Mazda 3, Miata MX-5"
+                    placeholder="e.g. CX-5, Mazda 3, MX-5"
                     value={formData.models}
                     onChange={e => setFormData({ ...formData, models: e.target.value })}
                     className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
@@ -313,20 +308,8 @@ export const AdminBrands: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Logo / Badge Image URL
-                  </label>
-                  <input
-                    type="url"
-                    value={formData.logo}
-                    onChange={e => setFormData({ ...formData, logo: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-lg border border-carbon-300 focus:border-brand-500 focus:outline-none"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-sans font-medium text-carbon-700 mb-1">
-                    Company Description
+                  <label className="block text-xs font-semibold text-carbon-700 mb-1">
+                    Short Description
                   </label>
                   <textarea
                     rows={2}
@@ -341,7 +324,7 @@ export const AdminBrands: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-medium text-carbon-700 hover:bg-carbon-100 rounded-lg"
+                  className="px-4 py-2 text-xs font-semibold text-carbon-700 hover:bg-carbon-100 rounded-lg"
                 >
                   Cancel
                 </button>
@@ -349,7 +332,7 @@ export const AdminBrands: React.FC = () => {
                   type="submit"
                   className="px-5 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-bold text-xs shadow-subtle"
                 >
-                  {editingBrand ? 'Save Changes' : 'Create Company'}
+                  {editingBrand ? 'Save Changes' : 'Add Brand'}
                 </button>
               </div>
             </form>

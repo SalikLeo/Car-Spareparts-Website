@@ -1,70 +1,91 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useApp } from '../context/AppContext';
+import { BrandMark } from './BrandMark';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { Building2, Check } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const BrandGrid: React.FC = () => {
   const { brands, parts, filterState, selectBrandQuickFilter } = useApp();
+  const sectionRef = useRef<HTMLElement>(null);
 
   const activeBrands = brands.filter(b => b.active);
 
+  useGSAP(
+    () => {
+      gsap.from('.brand-tile', {
+        y: 16,
+        opacity: 0,
+        duration: 0.45,
+        stagger: 0.04,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 85%',
+          once: true
+        }
+      });
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section className="py-8 bg-carbon-900 border-b border-carbon-800">
+    <section ref={sectionRef} className="py-10 bg-carbon-900 border-b border-carbon-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-sans uppercase tracking-wider text-brand-400">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-400">
               <Building2 className="w-3.5 h-3.5" />
-              Unified OEM Manufacturer Directory
+              <span>Shop by Car Brand</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-1">
-              Browse Spare Parts by Automobile Company
+              All Major Manufacturers in One Hub
             </h2>
           </div>
-          <p className="text-xs text-carbon-400 font-sans">
-            {activeBrands.length} ACTIVE MAKES SUPPORTED &bull; ZERO INTERNET HOPPING
+          <p className="text-xs text-carbon-400">
+            {activeBrands.length} Brands Ready &middot; Direct OEM & OE Supply
           </p>
         </div>
 
         {/* Brand cards grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-3.5">
           {activeBrands.map(brand => {
             const isSelected = filterState.make.toLowerCase() === brand.slug.toLowerCase();
             const brandPartsCount = parts.filter(
-              p => p.brandId.toLowerCase() === brand.id.toLowerCase() ||
-                   p.compatibleVehicles.some(cv => cv.make.toLowerCase() === brand.name.toLowerCase())
+              p =>
+                p.brandId.toLowerCase() === brand.id.toLowerCase() ||
+                p.compatibleVehicles.some(cv => cv.make.toLowerCase() === brand.name.toLowerCase())
             ).length;
 
             return (
               <button
+                type="button"
                 key={brand.id}
                 onClick={() => selectBrandQuickFilter(brand.slug)}
-                className={`group relative text-left p-3.5 rounded-xl border transition-all duration-200 flex flex-col justify-between ${
+                className={`brand-tile group relative text-left p-3.5 rounded-xl border transition-all duration-200 flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-brand-950/70 border-brand-500 shadow-elevated ring-1 ring-brand-500'
-                    : 'bg-carbon-950/80 border-carbon-800 hover:border-carbon-600 hover:bg-carbon-850'
+                    ? 'bg-brand-950/60 border-brand-500 shadow-elevated ring-1 ring-brand-500'
+                    : 'bg-carbon-950/80 border-carbon-800 hover:border-carbon-600 hover:bg-carbon-800/60'
                 }`}
               >
-                {/* Header: Logo badge + Country */}
                 <div className="flex items-center justify-between mb-3">
-                  <div className="w-10 h-10 rounded-lg overflow-hidden bg-carbon-800 border border-carbon-700/80 p-1 flex items-center justify-center">
-                    <img
-                      src={brand.logo}
-                      alt={brand.name}
-                      className="w-full h-full object-cover rounded"
-                      loading="lazy"
-                    />
-                  </div>
-                  <span className="text-[10px] font-sans px-1.5 py-0.5 rounded bg-carbon-800 text-carbon-400 border border-carbon-700">
+                  <BrandMark name={brand.name} active={isSelected} />
+                  <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-carbon-800/90 text-carbon-400 border border-carbon-700/80">
                     {brand.country}
                   </span>
                 </div>
 
-                {/* Brand Name & Info */}
                 <div>
                   <div className="flex items-center justify-between">
-                    <h3 className={`font-bold text-sm leading-tight transition-colors ${
-                      isSelected ? 'text-brand-400' : 'text-white group-hover:text-brand-300'
-                    }`}>
+                    <h3
+                      className={`font-bold text-sm leading-tight transition-colors ${
+                        isSelected ? 'text-brand-400' : 'text-white group-hover:text-brand-300'
+                      }`}
+                    >
                       {brand.name}
                     </h3>
                     {isSelected && (
@@ -73,14 +94,13 @@ export const BrandGrid: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-carbon-400 mt-1 font-sans">
-                    {brandPartsCount} {brandPartsCount === 1 ? 'part' : 'parts'} listed
+                  <div className="text-[11px] text-carbon-400 mt-1 tabular-nums">
+                    {brandPartsCount} {brandPartsCount === 1 ? 'part' : 'parts'} ready
                   </div>
                 </div>
 
-                {/* Popular models micro list */}
-                <div className="mt-2.5 pt-2 border-t border-carbon-800/80 text-[10px] text-carbon-500 truncate font-sans">
-                  {brand.models.slice(0, 3).join(', ')}...
+                <div className="mt-2.5 pt-2 border-t border-carbon-800/80 text-[10px] text-carbon-500 truncate">
+                  {brand.models.slice(0, 3).join(', ')}
                 </div>
               </button>
             );
@@ -88,15 +108,16 @@ export const BrandGrid: React.FC = () => {
         </div>
 
         {filterState.make && (
-          <div className="mt-4 flex items-center justify-between text-xs font-sans text-carbon-400 bg-carbon-950/50 p-2.5 rounded-lg border border-carbon-800">
+          <div className="mt-4 flex items-center justify-between text-xs text-carbon-300 bg-carbon-950/60 p-2.5 rounded-lg border border-carbon-800">
             <span>
-              Filtering catalog exclusively for manufacturer: <strong className="text-brand-400 uppercase">{filterState.make}</strong>
+              Showing parts for <strong className="text-brand-400 capitalize">{filterState.make}</strong>
             </span>
             <button
+              type="button"
               onClick={() => selectBrandQuickFilter('')}
-              className="text-xs text-carbon-300 hover:text-white underline underline-offset-2"
+              className="text-xs text-carbon-200 hover:text-white underline underline-offset-2 font-medium"
             >
-              Show All Makes
+              Show All Brands
             </button>
           </div>
         )}

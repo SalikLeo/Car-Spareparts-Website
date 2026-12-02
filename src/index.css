@@ -5,10 +5,39 @@
 @layer base {
   body {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-/* Custom scrollbar for clean precision look */
+/* Lenis smooth scroll integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Tabular numbers for clean financial & price alignment */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -24,8 +53,8 @@
   background: #94a3b8;
 }
 
-/* Subtle focus ring style for clean non-slop design */
+/* Subtle focus ring style */
 *:focus-visible {
   outline: 2px solid #ea580c;
-  outline-offset: 1px;
+  outline-offset: 2px;
 }

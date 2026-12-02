@@ -1,3 +1,5 @@
+export type MarketRegion = 'US' | 'UK';
+
 export type CarBrand = {
   id: string;
   name: string;
@@ -9,7 +11,7 @@ export type CarBrand = {
   active: boolean;
   models: string[];
   description: string;
-  tier: 'Mass Market' | 'Premium / Luxury' | 'Performance & Sports';
+  tier: 'Popular' | 'Luxury' | 'Performance';
 };
 
 export type CarModel = {
@@ -23,31 +25,31 @@ export type CarModel = {
 
 export type PartCategory =
   | 'Brakes & Rotors'
-  | 'Engine & Drivetrain'
+  | 'Engine Parts'
   | 'Suspension & Steering'
-  | 'Ignition & Electrical'
-  | 'Cooling & AC'
-  | 'Filters & Maintenance'
+  | 'Electrical & Ignition'
+  | 'Cooling & Heating'
+  | 'Filters & Service'
   | 'Transmission'
-  | 'Body, Lights & Mirrors';
+  | 'Body & Lighting';
 
 export type PartCondition =
   | 'Genuine OEM'
-  | 'OEM Tier-1 Certified'
-  | 'High-Performance'
+  | 'OE Replacement'
+  | 'Performance'
   | 'Remanufactured';
 
 export type SparePart = {
   id: string;
   title: string;
-  brandId: string; // The car make it primarily belongs to or matches
+  brandId: string;
   brandName: string;
-  partManufacturer: string; // e.g. Brembo, Bosch, Denso, Aisin, Bilstein, OEM
+  partManufacturer: string; // e.g. Brembo, Bosch, Denso, Aisin, Bilstein
   oemNumber: string;
   sku: string;
   category: PartCategory;
   condition: PartCondition;
-  price: number;
+  price: number; // Base price in USD
   originalPrice?: number;
   stock: number;
   rating: number;
@@ -83,8 +85,8 @@ export type OrderItem = {
   unitPrice: number;
   totalPrice: number;
   commissionRate: number; // e.g., 0.05
-  commissionAmount: number; // e.g., totalPrice * 0.05
-  supplierPayout: number; // totalPrice - commissionAmount
+  commissionAmount: number;
+  supplierPayout: number;
 };
 
 export type Order = {
@@ -110,18 +112,20 @@ export type Order = {
 
 export type CommissionSettings = {
   globalRatePercent: number; // e.g. 5 means 5%
-  flatFeePerOrder: number; // e.g. $0 or $2.50
-  payoutThreshold: number; // e.g. $100
+  flatFeePerOrder: number;
+  payoutThreshold: number;
   payoutSchedule: 'Weekly' | 'Bi-Weekly' | 'Monthly';
   categoryRates: Partial<Record<PartCategory, number>>;
   enableCategoryOverrides: boolean;
 };
 
 export type GarageVehicle = {
+  id?: string;
   make: string;
   model: string;
   year: number;
   engine?: string;
+  regOrVin?: string;
 };
 
 export type FilterState = {

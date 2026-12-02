@@ -1,13 +1,18 @@
 import React from 'react';
 import { AppProvider, useApp } from './context/AppContext';
+import { LenisProvider } from './components/LenisProvider';
 import { Navbar } from './components/Navbar';
 import { VehicleMatcher } from './components/VehicleMatcher';
 import { BrandGrid } from './components/BrandGrid';
 import { CatalogSection } from './components/CatalogSection';
+import { OEMTrustBand } from './components/OEMTrustBand';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
+import { WishlistDrawer } from './components/WishlistDrawer';
+import { CompareBar, CompareModal } from './components/CompareModal';
 import { CheckoutModal } from './components/CheckoutModal';
 import { PartDetailModal } from './components/PartDetailModal';
+import { TrackOrderModal } from './components/TrackOrderModal';
 import { AdminLayout } from './components/admin/AdminLayout';
 
 const MainContent: React.FC = () => {
@@ -22,6 +27,7 @@ const MainContent: React.FC = () => {
           <VehicleMatcher />
           <BrandGrid />
           <CatalogSection />
+          <OEMTrustBand />
         </main>
       ) : (
         <main className="flex-1">
@@ -31,19 +37,25 @@ const MainContent: React.FC = () => {
 
       {viewMode === 'store' && <Footer />}
 
-      {/* Global Modals & Drawers */}
+      {/* Interactive Drawers, Bars & Modals */}
+      <CompareBar />
+      <CompareModal />
       <CartDrawer />
+      <WishlistDrawer />
       <CheckoutModal />
       <PartDetailModal />
+      <TrackOrderModal />
     </div>
   );
 };
 
 export function App() {
   return (
-    <AppProvider>
-      <MainContent />
-    </AppProvider>
+    <LenisProvider>
+      <AppProvider>
+        <MainContent />
+      </AppProvider>
+    </LenisProvider>
   );
 }
 

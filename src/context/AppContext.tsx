@@ -147,7 +147,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [marketRegion, setMarketRegion] = useState<MarketRegion>(() => {
-    const saved = localStorage.getItem('apex_region_v3');
+    const saved = localStorage.getItem('apex_region_v4');
     return saved === 'UK' ? 'UK' : 'US';
   });
 
@@ -271,7 +271,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Sync to localStorage
   useEffect(() => {
-    localStorage.setItem('apex_region_v3', marketRegion);
+    localStorage.setItem('apex_region_v4', marketRegion);
   }, [marketRegion]);
 
   useEffect(() => {

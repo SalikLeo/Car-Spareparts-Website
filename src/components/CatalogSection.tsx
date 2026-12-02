@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { PartCard } from './PartCard';
-import { formatMoney, convertPrice } from '../utils/formatters';
+import { formatMoney } from '../utils/formatters';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -263,9 +263,9 @@ export const CatalogSection: React.FC = () => {
                 className="w-full accent-brand-600 cursor-pointer"
               />
               <div className="flex justify-between text-[10px] text-carbon-400 mt-1 tabular-nums">
-                <span>{marketRegion === 'UK' ? '£25' : '$30'}</span>
-                <span>{marketRegion === 'UK' ? '£200' : '$250'}</span>
-                <span>{marketRegion === 'UK' ? `£${convertPrice(500, 'UK')}+` : '$500+'}</span>
+                <span>$30</span>
+                <span>$250</span>
+                <span>$500+</span>
               </div>
             </div>
 

@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
                 onClick={() => setMarketRegion(marketRegion === 'US' ? 'UK' : 'US')}
                 className="text-brand-400 hover:text-brand-300 font-semibold"
               >
-                Switch to {marketRegion === 'US' ? 'UK (£)' : 'US ($)'}
+                Switch to {marketRegion === 'US' ? 'UK Hub' : 'US Hub'} (USD)
               </button>
             </div>
           </div>

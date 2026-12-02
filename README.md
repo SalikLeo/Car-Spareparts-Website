@@ -13,7 +13,7 @@ A launch-ready US & UK multi-brand car spare parts marketplace and dealer exchan
 ## Key Features
 
 ### 1. US & UK Dual-Market Experience
-- **Region & Currency Switcher (`US $` / `UK £`)**: Live price conversion, localized delivery thresholds (Free US delivery over `$99`, Free UK delivery over `£75`), `Cart` vs `Basket` terminology, and regional tax/VAT calculation.
+- **Region Switcher (`US` / `UK`) with Unified USD (`$`) Pricing**: All prices stay consistently in **USD (`$`)** across the storefront and Admin Portal, while switching between US (VIN/Plate, ZIP, Sales Tax) and UK (UK Reg Plate VRM, Postcode, VAT) lookup and delivery modes.
 - **Vehicle Lookup & UK Reg Plate (VRM) / US VIN Finder**:
   - Match by **Year → Make → Model → Engine**.
   - Match by **UK Number Plate (VRM)** in UK mode or **VIN / License Plate** in US mode with instant 1-click sample lookups.

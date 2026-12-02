@@ -68,7 +68,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           <div className="flex items-center space-x-4">
-            {/* Region Switcher (US / UK) */}
+            {/* Region Switcher (US / UK) - All prices in USD */}
             <div className="flex items-center bg-carbon-900 rounded-md p-0.5 border border-carbon-800">
               <button
                 type="button"
@@ -79,7 +79,7 @@ export const Navbar: React.FC = () => {
                     : 'text-carbon-400 hover:text-white'
                 }`}
               >
-                US ($)
+                US
               </button>
               <button
                 type="button"
@@ -90,9 +90,10 @@ export const Navbar: React.FC = () => {
                     : 'text-carbon-400 hover:text-white'
                 }`}
               >
-                UK (£)
+                UK
               </button>
             </div>
+            <span className="text-[11px] text-carbon-400 font-medium">USD ($)</span>
 
             <span className="text-carbon-700">|</span>
 
@@ -415,7 +416,7 @@ export const Navbar: React.FC = () => {
                   marketRegion === 'US' ? 'bg-brand-600 text-white' : 'text-carbon-400'
                 }`}
               >
-                US ($)
+                US
               </button>
               <button
                 type="button"
@@ -424,7 +425,7 @@ export const Navbar: React.FC = () => {
                   marketRegion === 'UK' ? 'bg-brand-600 text-white' : 'text-carbon-400'
                 }`}
               >
-                UK (£)
+                UK
               </button>
             </div>
             <div className="flex items-center gap-2">

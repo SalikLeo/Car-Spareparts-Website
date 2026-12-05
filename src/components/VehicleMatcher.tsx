@@ -131,14 +131,14 @@ export const VehicleMatcher: React.FC = () => {
     <section
       ref={containerRef}
       id="vehicle-matcher-section"
-      className="bg-carbon-900 border-b border-carbon-800 relative pt-8 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="bg-[#E2E7EE] border-b border-carbon-300/80 relative pt-8 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       {/* Subtle architectural grid backdrop (non-slop, crisp technical precision) */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.04]"
+        className="absolute inset-0 pointer-events-none opacity-[0.18]"
         style={{
           backgroundImage:
-            'linear-gradient(to right, #94a3b8 1px, transparent 1px), linear-gradient(to bottom, #94a3b8 1px, transparent 1px)',
+            'linear-gradient(to right, #cbd5e1 1px, transparent 1px), linear-gradient(to bottom, #cbd5e1 1px, transparent 1px)',
           backgroundSize: '40px 40px'
         }}
       />
@@ -147,65 +147,65 @@ export const VehicleMatcher: React.FC = () => {
         {/* Editorial Hero Header */}
         <div className="hero-stagger flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-semibold mb-3">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-brand-500/10 border border-brand-500/30 text-brand-700 text-xs font-semibold mb-3">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>{marketRegion === 'UK' ? 'UK & US Verified Fitment Hub' : 'US & UK Verified Fitment Hub'}</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-              Every Car Brand’s Spare Parts. <span className="text-brand-500">One Place.</span>
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-carbon-900 tracking-tight leading-tight">
+              Every Car Brand’s Spare Parts. <span className="text-brand-600">One Place.</span>
             </h1>
-            <p className="text-sm sm:text-base text-carbon-300 mt-2.5 leading-relaxed">
+            <p className="text-sm sm:text-base text-carbon-600 mt-2.5 leading-relaxed">
               Shop genuine OEM and trusted aftermarket parts for Toyota, Honda, Mercedes-Benz, BMW, Ford, VW and more — matched to your exact vehicle in seconds.
             </p>
           </div>
 
           {/* US / UK Trust Metrics */}
           <div className="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-            <div className="bg-carbon-950/70 border border-carbon-800 rounded-xl px-3.5 py-2.5">
-              <div className="flex items-center gap-1.5 text-emerald-400 text-xs font-semibold">
+            <div className="bg-[#F4F6F9] border border-carbon-300/90 rounded-xl px-3.5 py-2.5 shadow-xs">
+              <div className="flex items-center gap-1.5 text-emerald-700 text-xs font-semibold">
                 <Award className="w-3.5 h-3.5" />
                 <span>99.4% Fit</span>
               </div>
-              <div className="text-[11px] text-carbon-400 mt-0.5">Verified OEM Data</div>
+              <div className="text-[11px] text-carbon-600 mt-0.5">Verified OEM Data</div>
             </div>
-            <div className="bg-carbon-950/70 border border-carbon-800 rounded-xl px-3.5 py-2.5">
-              <div className="flex items-center gap-1.5 text-brand-400 text-xs font-semibold">
+            <div className="bg-[#F4F6F9] border border-carbon-300/90 rounded-xl px-3.5 py-2.5 shadow-xs">
+              <div className="flex items-center gap-1.5 text-brand-600 text-xs font-semibold">
                 <Clock className="w-3.5 h-3.5" />
                 <span>Same-Day</span>
               </div>
-              <div className="text-[11px] text-carbon-400 mt-0.5">Dispatch Before 4pm</div>
+              <div className="text-[11px] text-carbon-600 mt-0.5">Dispatch Before 4pm</div>
             </div>
-            <div className="bg-carbon-950/70 border border-carbon-800 rounded-xl px-3.5 py-2.5">
-              <div className="flex items-center gap-1.5 text-sky-400 text-xs font-semibold">
+            <div className="bg-[#F4F6F9] border border-carbon-300/90 rounded-xl px-3.5 py-2.5 shadow-xs">
+              <div className="flex items-center gap-1.5 text-sky-700 text-xs font-semibold">
                 <Truck className="w-3.5 h-3.5" />
                 <span>{marketRegion === 'UK' ? 'Next-Day UK' : 'Fast US'}</span>
               </div>
-              <div className="text-[11px] text-carbon-400 mt-0.5">Tracked Courier</div>
+              <div className="text-[11px] text-carbon-600 mt-0.5">Tracked Courier</div>
             </div>
           </div>
         </div>
 
         {/* Interactive Vehicle Finder Card */}
-        <div className="hero-stagger bg-carbon-950/85 rounded-2xl border border-carbon-800 p-5 md:p-6 shadow-modal">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-carbon-800">
+        <div className="hero-stagger bg-[#F4F6F9] rounded-2xl border border-carbon-300/90 p-5 md:p-6 shadow-elevated">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-carbon-200">
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-white">
+              <h2 className="text-base sm:text-lg font-bold text-carbon-900">
                 {marketRegion === 'UK' ? 'Enter Your Reg or Select Your Car' : 'Select Your Vehicle for Exact Fitment'}
               </h2>
-              <p className="text-xs text-carbon-400 mt-0.5">
+              <p className="text-xs text-carbon-600 mt-0.5">
                 Pick your car once and we’ll only show parts guaranteed to fit.
               </p>
             </div>
 
             {/* Mode Switcher */}
-            <div className="flex items-center bg-carbon-900 p-1 rounded-lg border border-carbon-800 self-start md:self-auto text-xs">
+            <div className="flex items-center bg-[#E7EBF1] p-1 rounded-lg border border-carbon-300 self-start md:self-auto text-xs">
               <button
                 type="button"
                 onClick={() => setActiveTab('dropdown')}
                 className={`px-3.5 py-1.5 rounded-md font-semibold transition-colors ${
                   activeTab === 'dropdown'
                     ? 'bg-brand-600 text-white shadow-subtle'
-                    : 'text-carbon-400 hover:text-white'
+                    : 'text-carbon-600 hover:text-carbon-900'
                 }`}
               >
                 Select Make & Model
@@ -216,7 +216,7 @@ export const VehicleMatcher: React.FC = () => {
                 className={`px-3.5 py-1.5 rounded-md font-semibold transition-colors flex items-center gap-1.5 ${
                   activeTab === 'lookup'
                     ? 'bg-brand-600 text-white shadow-subtle'
-                    : 'text-carbon-400 hover:text-white'
+                    : 'text-carbon-600 hover:text-carbon-900'
                 }`}
               >
                 <Search className="w-3.5 h-3.5" />
@@ -228,13 +228,13 @@ export const VehicleMatcher: React.FC = () => {
           {activeTab === 'dropdown' ? (
             <form onSubmit={handleApplyVehicle} className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
               <div>
-                <label className="block text-xs font-semibold text-carbon-300 mb-1.5">
+                <label className="block text-xs font-semibold text-carbon-700 mb-1.5">
                   1. Year
                 </label>
                 <select
                   value={displayYear}
                   onChange={e => setSelectedYear(e.target.value)}
-                  className="w-full bg-carbon-900 border border-carbon-700 text-white text-sm rounded-lg px-3 py-2.5 focus:border-brand-500 focus:outline-none"
+                  className="w-full bg-[#EAEEF3] border border-carbon-300 text-carbon-900 text-sm rounded-lg px-3 py-2.5 focus:border-brand-500 focus:outline-none"
                 >
                   <option value="">Select Year</option>
                   {years.map(y => (
@@ -246,7 +246,7 @@ export const VehicleMatcher: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-carbon-300 mb-1.5">
+                <label className="block text-xs font-semibold text-carbon-700 mb-1.5">
                   2. Make (Brand)
                 </label>
                 <select
@@ -255,7 +255,7 @@ export const VehicleMatcher: React.FC = () => {
                     setSelectedMake(e.target.value);
                     setSelectedModel('');
                   }}
-                  className="w-full bg-carbon-900 border border-carbon-700 text-white text-sm rounded-lg px-3 py-2.5 focus:border-brand-500 focus:outline-none"
+                  className="w-full bg-[#EAEEF3] border border-carbon-300 text-carbon-900 text-sm rounded-lg px-3 py-2.5 focus:border-brand-500 focus:outline-none"
                 >
                   <option value="">Select Brand</option>
                   {brands.filter(b => b.active).map(b => (

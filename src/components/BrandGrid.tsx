@@ -34,19 +34,19 @@ export const BrandGrid: React.FC = () => {
   );
 
   return (
-    <section ref={sectionRef} className="py-10 bg-carbon-900 border-b border-carbon-800">
+    <section ref={sectionRef} className="py-10 bg-[#E8ECF2] border-b border-carbon-300/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-400">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-600">
               <Building2 className="w-3.5 h-3.5" />
               <span>Shop by Car Brand</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-1">
+            <h2 className="text-xl sm:text-2xl font-bold text-carbon-900 tracking-tight mt-1">
               All Major Manufacturers in One Hub
             </h2>
           </div>
-          <p className="text-xs text-carbon-400">
+          <p className="text-xs text-carbon-600">
             {activeBrands.length} Brands Ready &middot; Direct OEM & OE Supply
           </p>
         </div>
@@ -68,13 +68,13 @@ export const BrandGrid: React.FC = () => {
                 onClick={() => selectBrandQuickFilter(brand.slug)}
                 className={`brand-tile group relative text-left p-3.5 rounded-xl border transition-all duration-200 flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-brand-950/60 border-brand-500 shadow-elevated ring-1 ring-brand-500'
-                    : 'bg-carbon-950/80 border-carbon-800 hover:border-carbon-600 hover:bg-carbon-800/60'
+                    ? 'bg-brand-50/90 border-brand-500 shadow-elevated ring-1 ring-brand-500'
+                    : 'bg-[#F5F7FA] border-carbon-300/90 hover:border-brand-400 hover:bg-[#FAFBFD] shadow-xs'
                 }`}
               >
                 <div className="flex items-center justify-between mb-3">
                   <BrandMark name={brand.name} active={isSelected} />
-                  <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-carbon-800/90 text-carbon-400 border border-carbon-700/80">
+                  <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-carbon-200/70 text-carbon-700 border border-carbon-300/80">
                     {brand.country}
                   </span>
                 </div>
@@ -83,7 +83,7 @@ export const BrandGrid: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <h3
                       className={`font-bold text-sm leading-tight transition-colors ${
-                        isSelected ? 'text-brand-400' : 'text-white group-hover:text-brand-300'
+                        isSelected ? 'text-brand-700' : 'text-carbon-900 group-hover:text-brand-600'
                       }`}
                     >
                       {brand.name}
@@ -94,12 +94,12 @@ export const BrandGrid: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-carbon-400 mt-1 tabular-nums">
+                  <div className="text-[11px] text-carbon-600 mt-1 tabular-nums">
                     {brandPartsCount} {brandPartsCount === 1 ? 'part' : 'parts'} ready
                   </div>
                 </div>
 
-                <div className="mt-2.5 pt-2 border-t border-carbon-800/80 text-[10px] text-carbon-500 truncate">
+                <div className="mt-2.5 pt-2 border-t border-carbon-200/90 text-[10px] text-carbon-500 truncate">
                   {brand.models.slice(0, 3).join(', ')}
                 </div>
               </button>
@@ -108,14 +108,14 @@ export const BrandGrid: React.FC = () => {
         </div>
 
         {filterState.make && (
-          <div className="mt-4 flex items-center justify-between text-xs text-carbon-300 bg-carbon-950/60 p-2.5 rounded-lg border border-carbon-800">
+          <div className="mt-4 flex items-center justify-between text-xs text-carbon-700 bg-[#F5F7FA] p-2.5 rounded-lg border border-carbon-300">
             <span>
-              Showing parts for <strong className="text-brand-400 capitalize">{filterState.make}</strong>
+              Showing parts for <strong className="text-brand-600 capitalize">{filterState.make}</strong>
             </span>
             <button
               type="button"
               onClick={() => selectBrandQuickFilter('')}
-              className="text-xs text-carbon-200 hover:text-white underline underline-offset-2 font-medium"
+              className="text-xs text-carbon-700 hover:text-carbon-900 underline underline-offset-2 font-medium"
             >
               Show All Brands
             </button>

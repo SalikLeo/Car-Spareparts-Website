@@ -38,7 +38,7 @@ export const BrandGrid: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-600">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-700">
               <Building2 className="w-3.5 h-3.5" />
               <span>Shop by Car Brand</span>
             </div>
@@ -74,7 +74,7 @@ export const BrandGrid: React.FC = () => {
               >
                 <div className="flex items-center justify-between mb-3">
                   <BrandMark name={brand.name} active={isSelected} />
-                  <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-carbon-200/70 text-carbon-700 border border-carbon-300/80">
+                  <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-carbon-200/70 text-carbon-700 border border-carbon-300/80">
                     {brand.country}
                   </span>
                 </div>
@@ -99,7 +99,7 @@ export const BrandGrid: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-2.5 pt-2 border-t border-carbon-200/90 text-[10px] text-carbon-500 truncate">
+                <div className="mt-2.5 pt-2 border-t border-carbon-200/90 text-[11px] text-carbon-600 truncate">
                   {brand.models.slice(0, 3).join(', ')}
                 </div>
               </button>

@@ -133,16 +133,6 @@ export const VehicleMatcher: React.FC = () => {
       id="vehicle-matcher-section"
       className="bg-[#E2E7EE] border-b border-carbon-300/80 relative pt-8 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
-      {/* Subtle architectural grid backdrop (non-slop, crisp technical precision) */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.18]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #cbd5e1 1px, transparent 1px), linear-gradient(to bottom, #cbd5e1 1px, transparent 1px)',
-          backgroundSize: '40px 40px'
-        }}
-      />
-
       <div className="max-w-7xl mx-auto relative z-10 space-y-6">
         {/* Editorial Hero Header */}
         <div className="hero-stagger flex flex-col lg:flex-row lg:items-end justify-between gap-5">
@@ -151,8 +141,8 @@ export const VehicleMatcher: React.FC = () => {
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>{marketRegion === 'UK' ? 'UK & US Verified Fitment Hub' : 'US & UK Verified Fitment Hub'}</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-carbon-900 tracking-tight leading-tight">
-              Every Car Brand’s Spare Parts. <span className="text-brand-600">One Place.</span>
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-carbon-900 tracking-tight leading-tight text-balance">
+              Every Car Brand’s Spare Parts. <span className="text-brand-700">One Place.</span>
             </h1>
             <p className="text-sm sm:text-base text-carbon-600 mt-2.5 leading-relaxed">
               Shop genuine OEM and trusted aftermarket parts for Toyota, Honda, Mercedes-Benz, BMW, Ford, VW and more — matched to your exact vehicle in seconds.
@@ -267,14 +257,14 @@ export const VehicleMatcher: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-carbon-300 mb-1.5">
+                <label className="block text-xs font-semibold text-carbon-700 mb-1.5">
                   3. Model
                 </label>
                 <select
                   value={displayModel}
                   disabled={!displayMake}
                   onChange={e => setSelectedModel(e.target.value)}
-                  className={`w-full bg-carbon-900 border border-carbon-700 text-white text-sm rounded-lg px-3 py-2.5 focus:border-brand-500 focus:outline-none ${
+                  className={`w-full bg-[#EAEEF3] border border-carbon-300 text-carbon-900 text-sm rounded-lg px-3 py-2.5 focus:border-brand-500 focus:outline-none ${
                     !displayMake ? 'opacity-50 cursor-not-allowed' : ''
                   }`}
                 >
@@ -290,7 +280,7 @@ export const VehicleMatcher: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-carbon-300 mb-1.5">
+                <label className="block text-xs font-semibold text-carbon-700 mb-1.5">
                   4. Engine / Trim (Optional)
                 </label>
                 <input
@@ -298,14 +288,14 @@ export const VehicleMatcher: React.FC = () => {
                   placeholder="e.g. 2.0L Turbo, Hybrid"
                   value={displayEngine}
                   onChange={e => setSelectedEngine(e.target.value)}
-                  className="w-full bg-carbon-900 border border-carbon-700 text-white text-sm rounded-lg px-3 py-2.5 focus:border-brand-500 focus:outline-none"
+                  className="w-full bg-[#EAEEF3] border border-carbon-300 text-carbon-900 placeholder:text-carbon-500 text-sm rounded-lg px-3 py-2.5 focus:border-brand-500 focus:outline-none"
                 />
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   type="submit"
-                  className="flex-1 bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 shadow-subtle transition-colors"
+                  className="flex-1 bg-brand-700 hover:bg-brand-600 text-white font-bold text-sm py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 shadow-subtle transition-colors"
                 >
                   <Car className="w-4 h-4" />
                   <span>Find Parts</span>
@@ -316,7 +306,7 @@ export const VehicleMatcher: React.FC = () => {
                     type="button"
                     onClick={handleClear}
                     title="Reset Vehicle"
-                    className="p-2.5 bg-carbon-800 hover:bg-carbon-700 text-carbon-300 hover:text-white rounded-lg border border-carbon-700 transition-colors"
+                    className="p-2.5 bg-[#EAEEF3] hover:bg-carbon-200 text-carbon-700 hover:text-carbon-900 rounded-lg border border-carbon-300 transition-colors"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
